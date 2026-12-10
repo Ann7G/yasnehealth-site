@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Спасибо! · Детокс от диет</title>
+<meta name="claude:search" content="Страница благодарности после оплаты: три коротких вопроса и кнопка перехода в закрытый канал. Айвори карточка на изумрудном фоне. Thank-you page with survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;600;700&family=Great+Vibes&display=swap">
+<style>
+:root{--em1:#12301F;--em2:#0A1A12;--iv:#F6F1E7;--mint:#A0E4BE;--mint2:#7fd3a6;--ink:#0d1f16;--muted:#5b6f63}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(120% 80% at 80% 0%,#1d4a33 0%,var(--em1) 45%,var(--em2) 100%);color:#fff;font:17px/1.6 Manrope,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:var(--iv);color:var(--ink);width:min(520px,100%);border-radius:28px;padding:28px 22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+h1,h3{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:28px}
+.hand{font-family:"Great Vibes",cursive;color:var(--mint2);font-size:34px;display:block;margin:4px 0 10px}
+.small{font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:18px 0}
+.dots i{flex:1;height:5px;border-radius:5px;background:#e2d8c5}.dots i.on{background:var(--mint2)}
+h3{font-size:21px;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:15px 18px;border-radius:16px;border:2px solid #e2d8c5;background:#fff;font:600 16px/1.3 Manrope;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--mint2)}
+textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;padding:14px;font:16px/1.4 Manrope;resize:vertical}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:14px;border-radius:999px;border:0;cursor:pointer;font:700 16px Montserrat;text-decoration:none;background:linear-gradient(180deg,#b9f0d1,var(--mint) 55%,var(--mint2));color:var(--ink)}
+.skip{display:block;text-align:center;margin-top:10px;color:var(--muted);font-size:14px;background:none;border:0;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Оплата прошла, спасибо!</h1>
+  <span class="hand">ты в практикуме 🤍</span>
+  <p class="small" style="margin:0">3 коротких вопроса - и открою тебе канал с записями и бонусами. Ответы помогут мне подготовить эфиры под тебя.</p>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div id="q"></div>
+</div>
+<script>
+const CFG={
+  PAID_TG:"https://t.me/+h3zvU1ktOeJhZDgy", // приглашение в канал «записи и бонусы»
+  SHEET:""                              // адрес Google Apps Script (тот же, что на лендинге)
+};
+const Q=[
+ {q:'Что сейчас больше всего мешает?',o:['Срываюсь вечером на сладкое','Не знаю, что есть, чтобы было легко','Вес возвращается после диет','Нет сил уже к обеду']},
+ {q:'Сколько тебе лет?',o:['До 30','30-39','40-49','50 и больше']},
+ {q:'Какой вопрос задать Ане на эфире?',open:true}];
+const box=document.getElementById('q'),dots=[...document.querySelectorAll('.dots i')];let step=0,ans={};
+const params=Object.fromEntries(new URLSearchParams(location.search));
+function send(d){if(!CFG.SHEET)return Promise.resolve();d.ts=new Date().toISOString();
+ return Promise.race([fetch(CFG.SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(()=>{}),new Promise(r=>setTimeout(r,1500))])}
+function finish(){box.innerHTML='<h3>Готово!</h3><p>Заходи в канал - записи и подарки уже там.</p><a class="btn" href="'+CFG.PAID_TG+'">Открыть канал в Telegram</a>';
+ dots.forEach(d=>d.classList.add('on'));send({type:'paid499',order:params.orderReference||'',...ans})}
+function show(){dots.forEach((d,i)=>d.classList.toggle('on',i<=step));
+ if(step>=Q.length)return finish();const it=Q[step];
+ if(it.open){box.innerHTML='<h3>'+it.q+'</h3><textarea id="t" placeholder="Например: можно ли кофе после обеда?"></textarea><button class="btn" id="ok">Отправить</button><button class="skip" id="sk">Пропустить</button>';
+  document.getElementById('ok').onclick=()=>{ans.q3=document.getElementById('t').value.trim();step++;show()};
+  document.getElementById('sk').onclick=()=>{step++;show()};return}
+ box.innerHTML='<h3>'+it.q+'</h3><div class="opts">'+it.o.map(x=>'<button class="opt">'+x+'</button>').join('')+'</div><button class="skip" id="sk">Пропустить и открыть канал</button>';
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans['q'+(step+1)]=b.textContent;step++;show()});
+ document.getElementById('sk').onclick=finish}
+show();
+</script>
+</body>
+</html>
