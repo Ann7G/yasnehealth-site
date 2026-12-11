@@ -107,12 +107,14 @@ const CFG={
 };
 const TG=window.Telegram&&Telegram.WebApp; const inTG=!!(TG&&TG.initData);
 if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#12301F');TG.setBackgroundColor&&TG.setBackgroundColor('#F6F1E7')}catch(e){}}
+const TEST=/test/.test(location.hash+location.search)||!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='test');
+const PFX=TEST?'t_':'';
 const hap=t=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged()}catch(e){}};
 
 /* ---- хранилище: облако Telegram (у самой участницы), иначе телефон ---- */
 const store={
-  get(k){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.getItem(k,(e,v)=>r(e?null:v||null))}else{try{r(localStorage.getItem('yd_'+k))}catch(e){r(null)}}})},
-  set(k,v){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.setItem(k,v,()=>r())}else{try{localStorage.setItem('yd_'+k,v)}catch(e){}r()}})}
+  get(k){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.getItem(PFX+k,(e,v)=>r(e?null:v||null))}else{try{r(localStorage.getItem('yd_'+PFX+k))}catch(e){r(null)}}})},
+  set(k,v){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.setItem(PFX+k,v,()=>r())}else{try{localStorage.setItem('yd_'+PFX+k,v)}catch(e){}r()}})}
 };
 
 /* ---- даты ---- */
@@ -154,19 +156,18 @@ async function saveMeta(){await store.set('meta',JSON.stringify(S.meta))}
 async function init(){
   const m=await store.get('meta'); S.meta=m?JSON.parse(m):{};
   // дни: с 16.12 по 20.12; если открыли раньше (проба) - с первого дня использования, максимум 5 дней
-  let start=parse(CFG.START), end=parse(CFG.END);
-  if(today<start){ if(!S.meta.trial){S.meta.trial=key(today);await saveMeta()}
-    const t=parse(S.meta.trial.slice(0,4)+'-'+S.meta.trial.slice(4,6)+'-'+S.meta.trial.slice(6));start=t;end=new Date(t);end.setDate(t.getDate()+4)}
+  const start=parse(CFG.START), end=parse(CFG.END);
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))DAYS.push(new Date(d));
   for(const d of DAYS)await loadDay(key(d));
   const tk=key(today); S.day=DAYS.find(d=>key(d)===tk)?tk:key(DAYS[Math.min(DAYS.length-1,Math.max(0,DAYS.filter(d=>d<=today).length-1))]);
-  if(today>end){S.view='closed'} else if(!S.meta.seen){S.view='welcome'}
+  S.early=today<start&&!TEST;
+  if(today>end&&!TEST){S.view='closed'} else if(!S.meta.seen){S.view='welcome'}
   render();
 }
 
 function header(title,hand){
   const dl=DAYS.map((d,i)=>{const k=key(d),dd=S.data[k],done=dd&&dd.meals.length>0;
-    return `<button class="day ${k===S.day?'on':''} ${done?'done':''}" data-day="${k}" ${d>today?'disabled':''}><span>день ${i+1}</span><b>${d.getDate()}.${pad(d.getMonth()+1)}</b><span>${WD[d.getDay()]}</span><i class="dot"></i></button>`}).join('');
+    return `<button class="day ${k===S.day?'on':''} ${done?'done':''}" data-day="${k}" ${d>today&&!TEST?'disabled':''}><span>день ${i+1}</span><b>${d.getDate()}.${pad(d.getMonth()+1)}</b><span>${WD[d.getDay()]}</span><i class="dot"></i></button>`}).join('');
   return `<div class="top"><div class="ey">Детокс от диет · YASNE health</div><h1>${title}</h1><div class="hand">${hand}</div>${S.view==='day'?`<div class="days">${dl}</div>`:''}</div>`;
 }
 function nav(){return `<div class="nav"><div class="in"><button class="nb ${S.view==='day'?'on':''}" data-go="day">Мой день</button><button class="nb ${S.view==='res'?'on':''}" data-go="res">Мой итог</button></div></div>`}
@@ -176,23 +177,24 @@ function render(){
   if(S.view==='welcome')a.innerHTML=welcome();
   else if(S.view==='closed')a.innerHTML=closed();
   else if(S.view==='res')a.innerHTML=header('Мой итог','что я заметила')+'<div class="wrap">'+result()+'</div>'+nav();
-  else a.innerHTML=header('Дневник лёгкости','3 дня, чтобы увидеть себя')+'<div class="wrap">'+dayView()+'</div>'+nav();
+  else a.innerHTML=header('Дневник лёгкости','5 дней, чтобы увидеть себя')+'<div class="wrap">'+dayView()+'</div>'+nav();
   bind();
 }
 
-function welcome(){return header('Дневник лёгкости','3 дня, чтобы увидеть себя')+`<div class="wrap">
+function welcome(){return header('Дневник лёгкости','5 дней, чтобы увидеть себя')+`<div class="wrap">
  <div class="card"><h3>Привет! Это твой личный дневник 🤍</h3>
  <p class="sub" style="margin-top:6px">Он покажет, как еда влияет именно на тебя: на лёгкость, сон и энергию. Это не оценка - просто наблюдение.</p>
  <ol class="steps"><li>После еды отметь, что было на тарелке и собрала ли ты её по правилу - 20 секунд.</li><li>Через 1-2 часа нажми, как ты себя чувствуешь.</li><li>Утром - как спала, вечером - была ли энергия к 16:00.</li></ol>
- <p class="sub">Через 3 дня дневник сам покажет твою закономерность.</p></div>
+ <p class="sub">16-20 декабря, 5 дней. Уже через 3 дня дневник покажет твою закономерность.</p></div>
  <div class="card"><h3>Только твоё</h3><p class="sub" style="margin:4px 0 0">Записи хранятся в твоём аккаунте${inTG?' Telegram':' на этом телефоне'}. Никто их не видит, пока ты сама не решишь поделиться итогом.</p></div>
- <button class="btn b1" id="startBtn">Начать</button><p class="hint c" style="margin-top:10px">Дневник работает до 20 декабря включительно</p></div>`}
+ <button class="btn b1" id="startBtn">Начать</button><p class="hint c" style="margin-top:10px">${S.early?'Записи откроются 16 декабря - в день первого эфира':'Дневник работает 16-20 декабря'}</p></div>`}
 
 function closed(){return header('Дневник завершён','спасибо, что была с нами')+`<div class="wrap">
  <div class="card"><h3>Практикум закончился 🤍</h3><p class="sub" style="margin-top:6px">Ты посмотрела на свою тарелку изнутри. Дальше - в программе и приложении YASNE: там это видно каждый день, с поддержкой.</p>
  <button class="btn b2" data-go="res" style="margin-bottom:10px">Посмотреть мой итог</button><a class="btn b1" href="${CFG.NEXT}">Продолжить с Анной</a></div></div>`}
 
 function dayView(){
+  if(S.early)return `<div class="card"><h3>Дневник откроется 16 декабря</h3><p class="sub" style="margin:4px 0 0">В день первого эфира. Вечером 16-го собери первую тарелку по правилу - и отметь её здесь.</p></div>`;
   const d=S.data[S.day];
   const meals=d.meals.map((m,i)=>{const mm=MEALS.find(x=>x[0]===m.t)||MEALS[0];
     const rule={yes:['g','по правилу'],part:['y','частично'],no:['r','не по правилу']}[m.rule]||null;
@@ -267,7 +269,7 @@ function result(){
    <div><div class="big" style="color:#8a6a2f">${s.no.n?pct(s.no.easy,s.no.n)+'%':'—'}</div><small>не по правилу · ${s.no.easy} из ${s.no.n}</small><div class="bar"><i style="width:${pct(s.no.easy,s.no.n)}%;background:#c9a646"></i></div></div></div>
    ${s.yes.sweet+s.no.sweet?`<p class="sub" style="margin:12px 0 0">Тянуло на сладкое: после тарелок по правилу - ${s.yes.sweet} раз, без правила - ${s.no.sweet}</p>`:''}</div>
   <div class="card"><h3>Сон и энергия</h3><p class="sub" style="margin:4px 0 0">Хорошо спала: ${s.sleepGood} из ${s.sleepN} ${pl(s.sleepN,['ночи','ночей','ночей'])} · энергия к 16:00: ${s.enHigh} из ${s.enN} ${pl(s.enN,['дня','дней','дней'])}</p></div>
-  <div class="card"><h3>${ready?'Дневник заполнен 🤍':`Заполнено дней: ${s.days} из 3`}</h3><p class="sub" style="margin:4px 0 12px">${ready?'Сохрани этот экран скриншотом - это твой итог. Захочешь - поделись им с Анной.':'Отмечай приёмы пищи ещё '+(3-s.days)+' '+pl(3-s.days,['день','дня','дней'])+' - и итог станет точным.'}</p>
+  <div class="card"><h3>${s.days>=5?'Все 5 дней заполнены 🤍':`Заполнено дней: ${s.days} из 5`}</h3><p class="sub" style="margin:4px 0 12px">${ready?'Сохрани этот экран скриншотом - это твой итог. Захочешь - поделись им с Анной.':'Для гарантии нужно минимум 3 дня - осталось '+(3-s.days)+' '+pl(3-s.days,['день','дня','дней'])+'.'}</p>
    <button class="btn b3" id="shareBtn" ${s.total?'':'disabled style="opacity:.5"'}>Поделиться итогом с Анной</button>
    <p class="hint c" style="margin-top:8px">По желанию. Анна увидит только цифры итога и твой ник.</p></div>`;
 }
