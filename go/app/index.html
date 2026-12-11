@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASNE</title>
+<script>
+// До закрытия набора (23:59 25.12.2026 по Киеву) ведём на программу, потом - в бот YASNE.
+var CLOSE=Date.parse('2026-12-25T21:59:59Z');
+var g=(new URLSearchParams(location.search).get('g')||'gift').replace(/[^a-z0-9_]/gi,'');
+var url=Date.now()<CLOSE?'https://yasnehealth.com/program/?utm_source=gift&utm_content='+g:'https://t.me/yasne_health_bot?start=gift_'+g;
+location.replace(url);
+</script></head>
+<body style="font-family:sans-serif;padding:30px">Открываем YASNE… Если ничего не произошло, <a href="https://t.me/yasne_health_bot">нажми сюда</a>.</body></html>
