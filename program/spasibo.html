@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Спасибо! · Подари себе новую жизнь</title>
+<meta name="claude:search" content="Страница благодарности после оплаты программы «Подари себе новую жизнь». Айвори карточка на изумрудном фоне. Thank-you page with survey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;600;700&family=Great+Vibes&display=swap">
+<style>
+:root{--em1:#12301F;--em2:#0A1A12;--iv:#F6F1E7;--mint:#A0E4BE;--mint2:#7fd3a6;--ink:#0d1f16;--muted:#5b6f63}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(120% 80% at 80% 0%,#1d4a33 0%,var(--em1) 45%,var(--em2) 100%);color:#fff;font:17px/1.6 Manrope,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{background:var(--iv);color:var(--ink);width:min(520px,100%);border-radius:28px;padding:28px 22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+h1,h3{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:28px}
+.hand{font-family:"Great Vibes",cursive;color:var(--mint2);font-size:34px;display:block;margin:4px 0 10px}
+.small{font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;margin:18px 0}
+.dots i{flex:1;height:5px;border-radius:5px;background:#e2d8c5}.dots i.on{background:var(--mint2)}
+h3{font-size:21px;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:15px 18px;border-radius:16px;border:2px solid #e2d8c5;background:#fff;font:600 16px/1.3 Manrope;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--mint2)}
+textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;padding:14px;font:16px/1.4 Manrope;resize:vertical}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:14px;border-radius:999px;border:0;cursor:pointer;font:700 16px Montserrat;text-decoration:none;background:linear-gradient(180deg,#b9f0d1,var(--mint) 55%,var(--mint2));color:var(--ink)}
+.skip{display:block;text-align:center;margin-top:10px;color:var(--muted);font-size:14px;background:none;border:0;cursor:pointer;width:100%}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Оплата прошла, спасибо!</h1>
+  <span class="hand" id="hand">ты в программе 🤍</span>
+  <p id="txt" style="margin:0 0 6px">Сейчас откроем тебе доступ: уроки, приложение YASNE и новогодние рецепты.</p>
+  <p class="small" style="margin:0">Нажми кнопку и отправь сообщение - номер заказа уже вставлен. Мы ответим и пришлём всё в течение нескольких часов.</p>
+  <a class="btn" id="go" href="https://t.me/anna_ganzhul">Получить доступ в Telegram</a>
+  <p class="small" style="margin:14px 0 0">Вопросы - <a href="mailto:yasnehealth@gmail.com">yasnehealth@gmail.com</a></p>
+</div>
+<script>
+const SHEET="https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec";
+const P=Object.fromEntries(new URLSearchParams(location.search)), trial=P.t==='trial', order=P.orderReference||'';
+if(trial){document.getElementById('hand').textContent='ты на пробной неделе 🤍';
+ document.getElementById('txt').textContent='Пробная неделя - 21-27 декабря: уроки 1-3, урок «YASNE за 7 минут», канал и чат потока. Решишь остаться - до 23:59 27 декабря доплатишь разницу, оплата недели засчитывается.'}
+const msg=(trial?'Оплатила пробную неделю':'Оплатила программу «Подари себе новую жизнь»')+(order?'. Заказ '+order:'');
+document.getElementById('go').href='https://t.me/anna_ganzhul?text='+encodeURIComponent(msg);
+try{fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ts:new Date().toISOString(),type:trial?'trial':'program',order})})}catch(e){}
+</script>
+</body>
+</html>
