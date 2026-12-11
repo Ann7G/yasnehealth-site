@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Дневник лёгкости · YASNE health</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12301F">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap">
+<style>
+:root{--em1:#12301F;--em2:#0A1A12;--iv:#F6F1E7;--iv2:#EEE6D6;--card:#FFFCF6;--mint:#A0E4BE;--mint2:#7fd3a6;--brand:#1F8F63;--ink:#0d1f16;--muted:#5d6f64;--line:#e4dccb;--warm:#f3e3c7;--red:#c9694f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--iv);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:inherit}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:110px}
+.top{background:radial-gradient(120% 90% at 85% 0%,#1f5038 0%,var(--em1) 50%,var(--em2) 100%);color:#fff;padding:22px 20px 26px;border-radius:0 0 28px 28px}
+.top .ey{font:700 11px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.top h1{font:800 26px/1.15 Montserrat;margin:6px 0 0;letter-spacing:-.01em}
+.top .hand{font:400 34px/1 "Great Vibes",cursive;color:var(--mint)}
+.days{display:flex;gap:8px;overflow-x:auto;margin:18px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;min-width:64px;padding:9px 10px 8px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(160,228,190,.25);text-align:center;color:#fff}
+.day b{display:block;font:700 15px Manrope}.day span{font-size:11px;opacity:.75}
+.day.on{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.day .dot{display:block;width:6px;height:6px;border-radius:50%;margin:4px auto 0;background:transparent}
+.day.done .dot{background:var(--mint)}.day.on.done .dot{background:var(--em1)}
+.day:disabled{opacity:.35}
+.wrap{padding:18px 16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.card h3{font:700 16px Manrope;margin:0 0 2px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.q{font:600 14px Manrope;margin:12px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.opt{padding:11px 6px;border-radius:14px;background:var(--iv);border:1.5px solid var(--line);font:600 14px Manrope;text-align:center;transition:.15s}
+.opt i{display:flex;justify-content:center;font-style:normal;margin-bottom:3px;color:var(--brand)}.opt.bad i{color:var(--red)}.opt.mid i{color:#a88a2e}
+.opt.on{background:#e3f4ea;border-color:var(--brand);color:#0f5a3c}
+.opt.bad.on{background:#f7e6df;border-color:var(--red);color:#8a3b26}
+.opt.mid.on{background:#f5ecd9;border-color:#c9a646;color:#6d5413}
+.meal{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px dashed var(--line)}
+.meal:first-of-type{border-top:0}
+.mi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#e3f4ea;color:var(--brand)}
+.mt{flex:1;min-width:0}.mt b{font:700 14px Manrope}.mt p{margin:2px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font:600 12px Manrope;padding:3px 9px;border-radius:999px;background:var(--iv);border:1px solid var(--line)}
+.tag.g{background:#e3f4ea;border-color:#bfe3cd;color:#0f5a3c}.tag.r{background:#f7e6df;border-color:#ecc8bb;color:#8a3b26}.tag.y{background:#f5ecd9;border-color:#e6d3a6;color:#6d5413}
+.pend{margin-top:8px;display:inline-flex;gap:6px;align-items:center;font:700 13px Manrope;color:#0f5a3c;background:#e3f4ea;border-radius:999px;padding:6px 12px}
+.edit{flex:none;color:var(--muted);font-size:13px;padding:4px}
+.add{width:100%;padding:16px;border-radius:18px;border:2px dashed var(--brand);color:var(--brand);font:700 16px Manrope;background:#f0f8f3}
+.btn{display:block;width:100%;padding:16px;border-radius:999px;font:700 16px Manrope;text-align:center;text-decoration:none}
+.b1{background:linear-gradient(180deg,#c3f4d8,var(--mint) 55%,var(--mint2));color:var(--ink);box-shadow:0 8px 24px rgba(127,211,166,.45),inset 0 1px 0 rgba(255,255,255,.75)}
+.b2{border:2px solid var(--brand);color:var(--brand);background:transparent}
+.b3{background:var(--em1);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,231,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nb{padding:12px;border-radius:16px;font:700 14px Manrope;color:var(--muted);background:transparent}
+.nb.on{background:var(--em1);color:#fff}
+.sheet{position:fixed;inset:0;background:rgba(10,26,18,.45);display:none;align-items:flex-end;z-index:20}
+.sheet.on{display:flex}
+.sh{width:100%;max-width:520px;margin:0 auto;background:var(--iv);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:42px;height:5px;border-radius:9px;background:#d5cbb6;margin:2px auto 12px}
+.sh h3{font:800 20px Montserrat;margin:0 0 4px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card);resize:none;min-height:56px;outline:none}
+textarea:focus,input:focus{border-color:var(--brand)}
+input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:var(--card);outline:none}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);margin-top:8px;font:600 14px Manrope}
+.sw{flex:none;width:46px;height:28px;border-radius:99px;background:#d9d0bd;position:relative;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog.on .sw{background:var(--brand)}.tog.on .sw:after{left:21px}
+.big{font:800 40px/1 Montserrat;color:var(--brand)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.cmp>div{border-radius:18px;padding:14px;background:var(--iv)}
+.cmp .g{background:#e3f4ea}.cmp small{display:block;font:600 12px Manrope;color:var(--muted);margin-top:4px}
+.bar{height:8px;border-radius:9px;background:#e8dfcd;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.insight{background:radial-gradient(120% 90% at 85% 0%,#1f5038 0%,var(--em1) 60%,var(--em2) 100%);color:#fff;border:0}
+.insight .hand{font:400 30px/1 "Great Vibes",cursive;color:var(--mint)}
+.muted{color:var(--muted)}.c{text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:12px}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--brand);margin-top:1px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--em1);color:#fff;padding:10px 18px;border-radius:999px;font:600 14px Manrope;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.steps{counter-reset:s;margin:10px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;margin-bottom:12px;font-size:15px}
+.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--ink);font:700 14px/28px Manrope;text-align:center}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+/* ====== НАСТРОЙКИ ====== */
+const CFG={
+  START:'2026-12-16',              // первый день дневника
+  END:'2026-12-20',                // последний день (включительно)
+  SHEET:'https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec',
+  NEXT:'https://t.me/anna_ganzhul', // куда вести после 20.12
+  SUPPORT:'https://t.me/anna_ganzhul'
+};
+const TG=window.Telegram&&Telegram.WebApp; const inTG=!!(TG&&TG.initData);
+if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#12301F');TG.setBackgroundColor&&TG.setBackgroundColor('#F6F1E7')}catch(e){}}
+const hap=t=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged()}catch(e){}};
+
+/* ---- хранилище: облако Telegram (у самой участницы), иначе телефон ---- */
+const store={
+  get(k){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.getItem(k,(e,v)=>r(e?null:v||null))}else{try{r(localStorage.getItem('yd_'+k))}catch(e){r(null)}}})},
+  set(k,v){return new Promise(r=>{if(inTG&&TG.CloudStorage){TG.CloudStorage.setItem(k,v,()=>r())}else{try{localStorage.setItem('yd_'+k,v)}catch(e){}r()}})}
+};
+
+/* ---- даты ---- */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const today=new Date(); today.setHours(12,0,0,0);
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+let DAYS=[]; // список дат дневника
+const S={view:'day',day:null,data:{},meta:{}};
+
+const P={
+ dawn:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ nut:'<path d="M12 4c4 0 6.5 3 6.5 7.5S15.5 20 12 20s-6.5-4-6.5-8.5S8 4 12 4z"/><path d="M12 4v16M8 8c1.5 1 6.5 1 8 0"/>',
+ leaf:'<path d="M5 19C5 10 11 5 20 5c0 9-5 15-14 14zM5 19l8-8"/>',
+ ok:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1 2 1.5 3.5 1.5s2.5-.5 3.5-1.5M9 10h.01M15 10h.01"/>',
+ stone:'<path d="M4 17l2.5-7L11 6l6 1.5L20 13l-2 5H6z"/>',
+ sleepbad:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 3h4l-4 4h4"/>',
+ star:'<path d="M12 3l2.2 5.6L20 9.3l-4.5 3.9 1.4 5.8L12 16l-4.9 3 1.4-5.8L4 9.3l5.8-.7z"/>',
+ batlow:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3M6 10v4"/>',
+ batmid:'<rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21 10.5v3M6 10v4M9.5 10v4"/>',
+ bolt:'<path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${P[n]||''}</svg>`;
+const MEALS=[['b','Завтрак','dawn'],['l','Обед','sun'],['d','Ужин','moon'],['s','Перекус','nut']];
+const FEEL=[['easy','Легко','leaf'],['ok','Нормально','ok'],['heavy','Тяжело','stone']];
+const RULE=[['yes','Да'],['part','Частично'],['no','Нет']];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+
+async function loadDay(k){if(S.data[k])return S.data[k];const v=await store.get('d'+k);S.data[k]=v?JSON.parse(v):{meals:[],sleep:null,energy:null};return S.data[k]}
+async function saveDay(k){await store.set('d'+k,JSON.stringify(S.data[k]))}
+async function saveMeta(){await store.set('meta',JSON.stringify(S.meta))}
+
+/* ---- старт ---- */
+async function init(){
+  const m=await store.get('meta'); S.meta=m?JSON.parse(m):{};
+  // дни: с 16.12 по 20.12; если открыли раньше (проба) - с первого дня использования, максимум 5 дней
+  let start=parse(CFG.START), end=parse(CFG.END);
+  if(today<start){ if(!S.meta.trial){S.meta.trial=key(today);await saveMeta()}
+    const t=parse(S.meta.trial.slice(0,4)+'-'+S.meta.trial.slice(4,6)+'-'+S.meta.trial.slice(6));start=t;end=new Date(t);end.setDate(t.getDate()+4)}
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))DAYS.push(new Date(d));
+  for(const d of DAYS)await loadDay(key(d));
+  const tk=key(today); S.day=DAYS.find(d=>key(d)===tk)?tk:key(DAYS[Math.min(DAYS.length-1,Math.max(0,DAYS.filter(d=>d<=today).length-1))]);
+  if(today>end){S.view='closed'} else if(!S.meta.seen){S.view='welcome'}
+  render();
+}
+
+function header(title,hand){
+  const dl=DAYS.map((d,i)=>{const k=key(d),dd=S.data[k],done=dd&&dd.meals.length>0;
+    return `<button class="day ${k===S.day?'on':''} ${done?'done':''}" data-day="${k}" ${d>today?'disabled':''}><span>день ${i+1}</span><b>${d.getDate()}.${pad(d.getMonth()+1)}</b><span>${WD[d.getDay()]}</span><i class="dot"></i></button>`}).join('');
+  return `<div class="top"><div class="ey">Детокс от диет · YASNE health</div><h1>${title}</h1><div class="hand">${hand}</div>${S.view==='day'?`<div class="days">${dl}</div>`:''}</div>`;
+}
+function nav(){return `<div class="nav"><div class="in"><button class="nb ${S.view==='day'?'on':''}" data-go="day">Мой день</button><button class="nb ${S.view==='res'?'on':''}" data-go="res">Мой итог</button></div></div>`}
+
+function render(){
+  const a=$('#app');
+  if(S.view==='welcome')a.innerHTML=welcome();
+  else if(S.view==='closed')a.innerHTML=closed();
+  else if(S.view==='res')a.innerHTML=header('Мой итог','что я заметила')+'<div class="wrap">'+result()+'</div>'+nav();
+  else a.innerHTML=header('Дневник лёгкости','3 дня, чтобы увидеть себя')+'<div class="wrap">'+dayView()+'</div>'+nav();
+  bind();
+}
+
+function welcome(){return header('Дневник лёгкости','3 дня, чтобы увидеть себя')+`<div class="wrap">
+ <div class="card"><h3>Привет! Это твой личный дневник 🤍</h3>
+ <p class="sub" style="margin-top:6px">Он покажет, как еда влияет именно на тебя: на лёгкость, сон и энергию. Это не оценка - просто наблюдение.</p>
+ <ol class="steps"><li>После еды отметь, что было на тарелке и собрала ли ты её по правилу - 20 секунд.</li><li>Через 1-2 часа нажми, как ты себя чувствуешь.</li><li>Утром - как спала, вечером - была ли энергия к 16:00.</li></ol>
+ <p class="sub">Через 3 дня дневник сам покажет твою закономерность.</p></div>
+ <div class="card"><h3>Только твоё</h3><p class="sub" style="margin:4px 0 0">Записи хранятся в твоём аккаунте${inTG?' Telegram':' на этом телефоне'}. Никто их не видит, пока ты сама не решишь поделиться итогом.</p></div>
+ <button class="btn b1" id="startBtn">Начать</button><p class="hint c" style="margin-top:10px">Дневник работает до 20 декабря включительно</p></div>`}
+
+function closed(){return header('Дневник завершён','спасибо, что была с нами')+`<div class="wrap">
+ <div class="card"><h3>Практикум закончился 🤍</h3><p class="sub" style="margin-top:6px">Ты посмотрела на свою тарелку изнутри. Дальше - в программе и приложении YASNE: там это видно каждый день, с поддержкой.</p>
+ <button class="btn b2" data-go="res" style="margin-bottom:10px">Посмотреть мой итог</button><a class="btn b1" href="${CFG.NEXT}">Продолжить с Анной</a></div></div>`}
+
+function dayView(){
+  const d=S.data[S.day];
+  const meals=d.meals.map((m,i)=>{const mm=MEALS.find(x=>x[0]===m.t)||MEALS[0];
+    const rule={yes:['g','по правилу'],part:['y','частично'],no:['r','не по правилу']}[m.rule]||null;
+    const feel=FEEL.find(x=>x[0]===m.feel);
+    return `<div class="meal"><div class="mi">${svg(mm[2])}</div><div class="mt"><b>${mm[1]}${m.time?' · '+m.time:''}</b><p>${esc(m.what)||'<span class="muted">без описания</span>'}</p>
+    <div class="tags">${rule?`<span class="tag ${rule[0]}">${rule[1]}</span>`:''}${feel?`<span class="tag ${m.feel==='easy'?'g':m.feel==='heavy'?'r':''}">${feel[1]}</span>`:''}${m.sweet?'<span class="tag y">тянуло на сладкое</span>':''}</div>
+    ${!m.feel?`<button class="pend" data-feel="${i}">Как ты сейчас? Отметь →</button>`:''}</div><button class="edit" data-edit="${i}">Изменить</button></div>`}).join('');
+  const opt=(f,v,arr,cls)=>arr.map(([k,l,ic])=>`<button class="opt ${cls&&cls[k]||''} ${d[f]===k?'on':''}" data-set="${f}" data-v="${k}">${ic?`<i>${svg(ic)}</i>`:''}${l}</button>`).join('');
+  return `<div class="card"><h3>Самочувствие дня</h3><p class="sub">Два касания - утром и вечером</p>
+   <div class="q">Как ты спала этой ночью?</div><div class="seg">${opt('sleep',0,[['bad','Плохо','sleepbad'],['ok','Нормально','ok'],['good','Хорошо','star']],{bad:'bad',ok:'mid'})}</div>
+   <div class="q">Была ли энергия к 16:00?</div><div class="seg">${opt('energy',0,[['low','Без сил','batlow'],['mid','Средне','batmid'],['high','Много','bolt']],{low:'bad',mid:'mid'})}</div></div>
+  <div class="card"><h3>Мои тарелки</h3><p class="sub">${d.meals.length?'Нажми «Как ты сейчас?», когда пройдёт 1-2 часа':'Отметь первый приём пищи - это 20 секунд'}</p>${meals}
+   <button class="add" id="addMeal" style="margin-top:${d.meals.length?12:2}px">+ Добавить приём пищи</button></div>
+  <p class="hint c">Записи сохраняются автоматически</p>`;
+}
+
+/* ---- лист добавления ---- */
+let draft=null,editIdx=-1;
+function openMeal(i){
+  editIdx=i; const d=S.data[S.day];
+  const now=new Date(); const h=now.getHours();
+  draft=i>=0?JSON.parse(JSON.stringify(d.meals[i])):{t:h<11?'b':h<16?'l':'d',what:'',rule:null,feel:null,sweet:false,time:pad(h)+':'+pad(now.getMinutes())};
+  drawSheet(); $('#sheet').classList.add('on');
+}
+function drawSheet(){
+  const o=(f,arr)=>arr.map(([k,l,ic])=>`<button class="opt ${f==='rule'&&k==='no'?'bad':''}${f==='rule'&&k==='part'?'mid':''}${f==='feel'&&k==='heavy'?'bad':''}${f==='feel'&&k==='ok'?'mid':''} ${draft[f]===k?'on':''}" data-d="${f}" data-v="${k}">${ic?`<i>${svg(ic)}</i>`:''}${l}</button>`).join('');
+  $('#sh').innerHTML=`<div class="grab"></div><h3>${editIdx>=0?'Изменить запись':'Мой приём пищи'}</h3><p class="sub">Можно заполнить сразу или вернуться позже</p>
+  <div class="seg four">${o('t',MEALS)}</div>
+  <div class="q">Что было на тарелке?</div><textarea id="what" maxlength="120" rows="2" placeholder="Например: рыба с брокколи">${esc(draft.what)}</textarea>
+  <div class="q">Собрала по правилу тарелки?</div><div class="seg">${o('rule',RULE)}</div>
+  <div class="q">Как ты через 1-2 часа после еды?</div><div class="seg">${o('feel',FEEL)}</div><p class="hint">Ещё рано? Пропусти - напомним кнопкой в дне.</p>
+  <button class="tog ${draft.sweet?'on':''}" id="sweet"><span>Потом тянуло на сладкое</span><span class="sw"></span></button>
+  <div class="row">${editIdx>=0?'<button class="btn b2" id="del">Удалить</button>':''}<button class="btn b1" id="saveMeal">Сохранить</button></div>`;
+  $('#sh').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{draft.what=$('#what').value;const f=b.dataset.d;draft[f]=draft[f]===b.dataset.v&&f!=='t'?null:b.dataset.v;hap();drawSheet()});
+  $('#sweet').onclick=()=>{draft.what=$('#what').value;draft.sweet=!draft.sweet;hap();drawSheet()};
+  $('#saveMeal').onclick=async()=>{draft.what=$('#what').value.trim();const d=S.data[S.day];if(editIdx>=0)d.meals[editIdx]=draft;else d.meals.push(draft);await saveDay(S.day);closeSheet();toast('Сохранено 🤍');render()};
+  const del=$('#del');if(del)del.onclick=async()=>{S.data[S.day].meals.splice(editIdx,1);await saveDay(S.day);closeSheet();render()};
+}
+function openFeel(i){editIdx=i;draft=JSON.parse(JSON.stringify(S.data[S.day].meals[i]));
+  $('#sh').innerHTML=`<div class="grab"></div><h3>Как ты сейчас?</h3><p class="sub">${esc(draft.what)||'После этого приёма пищи'}</p><div class="seg">${FEEL.map(([k,l,ic])=>`<button class="opt ${k==='heavy'?'bad':k==='ok'?'mid':''}" data-f="${k}"><i>${svg(ic)}</i>${l}</button>`).join('')}</div>
+  <button class="tog ${draft.sweet?'on':''}" id="sweet"><span>Тянуло на сладкое</span><span class="sw"></span></button>`;
+  $('#sheet').classList.add('on');
+  $('#sweet').onclick=()=>{draft.sweet=!draft.sweet;$('#sweet').classList.toggle('on');hap()};
+  $('#sh').querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{draft.feel=b.dataset.f;S.data[S.day].meals[i]=draft;await saveDay(S.day);hap();closeSheet();toast('Отмечено 🤍');render()});
+}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ---- итог ---- */
+function stats(){
+  let all=[],days=0,sleep=[],energy=[];
+  DAYS.forEach(d=>{const x=S.data[key(d)];if(!x)return;if(x.meals.length)days++;all=all.concat(x.meals);if(x.sleep)sleep.push(x.sleep);if(x.energy)energy.push(x.energy)});
+  const withFeel=all.filter(m=>m.feel);
+  const grp=r=>{const g=withFeel.filter(m=>r.includes(m.rule));return{n:g.length,easy:g.filter(m=>m.feel==='easy').length,heavy:g.filter(m=>m.feel==='heavy').length,sweet:g.filter(m=>m.sweet).length}};
+  return{days,total:all.length,rated:withFeel.length,yes:grp(['yes']),no:grp(['no','part']),sleepGood:sleep.filter(s=>s==='good').length,sleepN:sleep.length,enHigh:energy.filter(s=>s!=='low').length,enN:energy.length};
+}
+const pl=(n,f)=>{n=Math.abs(n)%100;const a=n%10;if(n>10&&n<20)return f[2];if(a>1&&a<5)return f[1];if(a==1)return f[0];return f[2]};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function insightText(s){
+  if(s.yes.n>=2&&s.no.n>=1){const a=pct(s.yes.easy,s.yes.n),b=pct(s.no.easy,s.no.n);
+    if(a>b)return `Когда тарелка собрана по правилу, тебе легко в ${a}% случаев. Когда нет - в ${b}%. Это твоя закономерность.`;
+    if(a===b)return `Пока разница небольшая. Отмечай ещё пару дней - картина станет яснее.`;
+    return `Интересно: у тебя пока легче без правила. Обсудим на эфире - так бывает, когда в тарелке есть скрытая «вторая основа».`}
+  if(s.yes.n>=2)return `${s.yes.easy} из ${s.yes.n} тарелок по правилу дали тебе лёгкость. Попробуй для сравнения отметить и обычные приёмы пищи.`;
+  return `Отметь хотя бы 2-3 приёма пищи с самочувствием через 1-2 часа - и здесь появится твоя закономерность.`;
+}
+function result(){
+  const s=stats(); const ready=s.days>=3;
+  return `<div class="card insight"><div class="hand">твоя закономерность</div><p style="margin:6px 0 0;font:600 17px/1.45 Manrope">${insightText(s)}</p></div>
+  <div class="card"><h3>По правилу или нет</h3><p class="sub">Сколько раз после еды было легко</p><div class="cmp">
+   <div class="g"><div class="big">${s.yes.n?pct(s.yes.easy,s.yes.n)+'%':'—'}</div><small>по правилу · ${s.yes.easy} из ${s.yes.n}</small><div class="bar"><i style="width:${pct(s.yes.easy,s.yes.n)}%"></i></div></div>
+   <div><div class="big" style="color:#8a6a2f">${s.no.n?pct(s.no.easy,s.no.n)+'%':'—'}</div><small>не по правилу · ${s.no.easy} из ${s.no.n}</small><div class="bar"><i style="width:${pct(s.no.easy,s.no.n)}%;background:#c9a646"></i></div></div></div>
+   ${s.yes.sweet+s.no.sweet?`<p class="sub" style="margin:12px 0 0">Тянуло на сладкое: после тарелок по правилу - ${s.yes.sweet} раз, без правила - ${s.no.sweet}</p>`:''}</div>
+  <div class="card"><h3>Сон и энергия</h3><p class="sub" style="margin:4px 0 0">Хорошо спала: ${s.sleepGood} из ${s.sleepN} ${pl(s.sleepN,['ночи','ночей','ночей'])} · энергия к 16:00: ${s.enHigh} из ${s.enN} ${pl(s.enN,['дня','дней','дней'])}</p></div>
+  <div class="card"><h3>${ready?'Дневник заполнен 🤍':`Заполнено дней: ${s.days} из 3`}</h3><p class="sub" style="margin:4px 0 12px">${ready?'Сохрани этот экран скриншотом - это твой итог. Захочешь - поделись им с Анной.':'Отмечай приёмы пищи ещё '+(3-s.days)+' '+pl(3-s.days,['день','дня','дней'])+' - и итог станет точным.'}</p>
+   <button class="btn b3" id="shareBtn" ${s.total?'':'disabled style="opacity:.5"'}>Поделиться итогом с Анной</button>
+   <p class="hint c" style="margin-top:8px">По желанию. Анна увидит только цифры итога и твой ник.</p></div>`;
+}
+function openShare(){
+  const s=stats();
+  $('#sh').innerHTML=`<div class="grab"></div><h3>Поделиться итогом</h3><p class="sub">Анна увидит цифры итога и твой ник - без записей о еде</p>
+  <div class="q">Твой ник в Telegram</div><input type="text" id="nick" placeholder="@имя" value="${esc(S.meta.nick||(inTG&&TG.initDataUnsafe&&TG.initDataUnsafe.user&&TG.initDataUnsafe.user.username?'@'+TG.initDataUnsafe.user.username:''))}">
+  <div class="q">Что заметила? <span class="muted">(по желанию)</span></div><textarea id="note" maxlength="300" rows="3" placeholder="Например: вечером больше не тянет к холодильнику"></textarea>
+  <label class="chk"><input type="checkbox" id="agree"><span>Согласна, что команда Анны Ганжул увидит мой итог - для гарантии практикума и обратной связи. Данные не передаются третьим лицам. <a href="../privacy.html" target="_blank">Политика конфиденциальности</a></span></label>
+  <label class="chk"><input type="checkbox" id="pub"><span>Можно опубликовать мой итог как отзыв, без имени</span></label>
+  <div class="row"><button class="btn b1" id="send">Отправить</button></div>`;
+  $('#sheet').classList.add('on');
+  $('#send').onclick=async()=>{
+    if(!$('#agree').checked){toast('Отметь согласие');return}
+    const nick=$('#nick').value.trim(); if(!nick){toast('Укажи ник');return}
+    S.meta.nick=nick; await saveMeta();
+    const sum=`дней ${s.days}; приёмов ${s.total}; по правилу легко ${s.yes.easy}/${s.yes.n}; без правила легко ${s.no.easy}/${s.no.n}; сладкое ${s.yes.sweet}/${s.no.sweet}; сон хорошо ${s.sleepGood}/${s.sleepN}; энергия ${s.enHigh}/${s.enN}`;
+    const body={type:'diary',q1:sum,q2:$('#note').value.trim(),q3:nick,order:$('#pub').checked?'можно публиковать':'не публиковать',utm_source:inTG?'telegram':'web',ts:new Date().toISOString()};
+    $('#send').textContent='Отправляю…';
+    try{await Promise.race([fetch(CFG.SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+    closeSheet(); toast('Отправлено. Спасибо! 🤍');
+  };
+}
+
+/* ---- события ---- */
+function bind(){
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{S.day=b.dataset.day;hap();render()});
+  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.view=b.dataset.go;hap();render();scrollTo(0,0)});
+  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=async()=>{const d=S.data[S.day],f=b.dataset.set;d[f]=d[f]===b.dataset.v?null:b.dataset.v;hap();await saveDay(S.day);render()});
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openMeal(+b.dataset.edit));
+  document.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>openFeel(+b.dataset.feel));
+  const a=$('#addMeal');if(a)a.onclick=()=>openMeal(-1);
+  const st=$('#startBtn');if(st)st.onclick=async()=>{S.meta.seen=1;await saveMeta();S.view='day';render()};
+  const sb=$('#shareBtn');if(sb)sb.onclick=openShare;
+}
+init();
+})();
+</script>
+</body>
+</html>
