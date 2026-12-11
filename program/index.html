@@ -109,6 +109,9 @@ ul.res .ic{color:var(--brand);margin-top:2px}
 .tar .val{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:16px;font-size:14px;color:var(--soft)}.tar .val b{color:#fff}
 .tar .btn{width:100%}
 .seats{display:inline-block;margin-left:6px;font:700 12px Manrope;color:var(--ink);background:#f3d98b;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.uniq{max-width:620px;margin:14px auto 0;font-size:15px;line-height:1.5;color:#e8efe9}
+.trial{margin-top:18px;border-radius:20px;padding:22px;background:rgba(255,255,255,.05);border:1px solid rgba(160,228,190,.4);text-align:center}
+.trial h3{font-size:22px;margin:0 0 8px}.trial p{font-size:15px;margin:0 0 8px;color:#e8efe9}.trial .tp{margin:12px 0}.trial .tp b{font-size:34px;color:#A0E4BE;margin-right:10px}.trial .tp span{font-size:14px;opacity:.8}
 .credit{margin-top:18px;border-radius:20px;padding:16px 20px;background:rgba(160,228,190,.1);border:1px dashed rgba(160,228,190,.5);font-size:15px;color:#e8efe9}
 .timer{display:flex;gap:10px;justify-content:center;margin:14px 0 6px}
 .timer div{min-width:74px;padding:10px 8px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);text-align:center}
@@ -200,7 +203,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
     <h2>Сфотографировала тарелку - и видишь её изнутри</h2>
     <p>YASNE показывает, что в тарелке, что с чем сочетается и как это работает на тебя. Плюс меню и рецепты на каждый день.</p>
     <div class="app">
-      <figure><img src="img/app1.jpg" alt="Разбор тарелки в YASNE" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/app1.jpg" alt="Итог дня в YASNE" onerror="this.parentNode.remove()"></figure>
       <figure><img src="img/app2.jpg" alt="Меню и рецепты YASNE" onerror="this.parentNode.remove()"></figure>
       <figure><img src="img/app3.jpg" alt="Мой день в YASNE" onerror="this.parentNode.remove()"></figure>
     </div>
@@ -270,7 +273,8 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <span class="ey"><svg class="ic"><use href="#i-bolt"/></svg>Ранняя цена до 23:59 19 декабря</span>
       <h2>Выбери свой формат</h2>
       <div class="timer" id="timer"><div><b id="td">0</b><span>дней</span></div><div><b id="th">00</b><span>часов</span></div><div><b id="tm">00</b><span>минут</span></div></div>
-      <p class="small" id="tnote">С 20 декабря цены вырастут. 20 декабря в 23:59 набор закрывается.</p>
+      <p class="small" id="tnote">С 20 декабря цены вырастут до полных. 25 декабря в 23:59 набор закрывается.</p>
+      <p class="uniq">Такого формата у меня ещё не было: 48 дней через праздники - уроки, приложение YASNE, которое разбирает твою тарелку, и моё личное сопровождение в группе. Будет ли он ещё и когда - не знаю. Не упусти.</p>
     </div>
     <div class="tars">
       <div class="tar">
@@ -313,13 +317,20 @@ ul.res .ic{color:var(--brand);margin-top:2px}
         <div class="p"><span class="np">€590</span><s>€679</s></div><p class="uah" data-late="≈ 33 610 грн">≈ 29 210 грн</p><p class="later">с 20 декабря - €679</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Всё из GUIDED, приложение YASNE на 6 месяцев</span><i>€1 003</i></li>
-          <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Личная консультация с Анной после погружения, 60 минут</span><i>€200</i></li>
+          <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Личная консультация с Анной после погружения, 60 минут</span><i>€250</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Твоя стратегия на 2027-й отдельным файлом</span><i>€250</i></li>
-          <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>VIP-чат с Анной в объявленные часы</span><i>€120</i></li>
+          <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>VIP-чат с Анной в объявленные часы</span><i>€200</i></li>
         </ul>
-        <div class="val"><span>Ценность</span><b>€1 573</b></div>
+        <div class="val"><span>Ценность</span><b>€1 703</b></div>
         <a class="btn b2 pay" data-t="VIP" href="#">Выбрать VIP</a>
       </div>
+    </div>
+    <div class="trial" id="trial" hidden>
+      <h3>Пока сомневаешься - начни с пробной недели</h3>
+      <p>21-27 декабря: уроки 1-3, урок «YASNE за 7 минут», канал и чат потока. В подарок - «Дневник лёгкости» на 7 дней.</p>
+      <p>Решишь остаться - до 23:59 27 декабря доплатишь разницу до SELF или GUIDED, оплата недели засчитывается. Не доплатишь - 28 декабря доступ закроется.</p>
+      <div class="tp"><b id="trp">€15</b><span id="trn">до 23:59 21 декабря, потом €25</span></div>
+      <a class="btn b2" id="trb" href="#">Взять пробную неделю</a>
     </div>
     <div class="credit"><b>Была на практикуме с записями за 499 грн?</b> Эти деньги вычтем из GUIDED или VIP при оплате до 23:59 19 декабря. Ссылка со скидкой - в канале практикума.</div>
     <p class="small center" style="margin-top:14px">Цены в евро, оплата в гривне по курсу на момент оплаты. Карта, Apple Pay, Google Pay.</p>
@@ -388,7 +399,9 @@ const CFG={
   PAY:{SELF:'',GUIDED:'',VIP:''},          // ссылки WayForPay (ранние цены)
   PAY_LATE:{SELF:'',GUIDED:'',VIP:''},     // ссылки WayForPay с 20.12
   EARLY_END:'2026-12-19T21:59:59Z',        // 23:59 по Киеву
-  CLOSE:'2026-12-20T21:59:59Z',
+  CLOSE:'2026-12-25T21:59:59Z',            // набор закрывается 23:59 25.12
+  TRIAL:{A:'',B:''},                        // пробная неделя: A €15 (20-21.12), B €25 (22-25.12)
+  TRIAL_STEP:'2026-12-21T21:59:59Z',
   SUPPORT:'https://t.me/anna_ganzhul'
 };
 const $=id=>document.getElementById(id);
@@ -396,7 +409,11 @@ const now=()=>Date.now(), early=now()<new Date(CFG.EARLY_END).getTime(), closed=
 const links=early?CFG.PAY:CFG.PAY_LATE;
 document.querySelectorAll('.pay').forEach(a=>{const u=links[a.dataset.t];a.href=u||CFG.SUPPORT;if(closed){a.textContent='Набор закрыт';a.removeAttribute('href');a.style.opacity=.5}});
 if(!early){document.querySelectorAll('.tar').forEach(t=>{const s=t.querySelector('.p s'),n=t.querySelector('.np');n.textContent=s.textContent;s.remove();const ua=t.querySelector('.uah');if(ua)ua.textContent=ua.dataset.late;t.querySelector('.later').textContent='ранняя цена закончилась'});
- $('tnote').textContent=closed?'Набор закрыт. Следи за каналом Анны - о следующем потоке она расскажет первой.':'Сегодня последний день набора - до 23:59 по Киеву.'}
+ const last=new Date(CFG.CLOSE).getTime()-now()<86400000;
+ $('tnote').textContent=closed?'Набор закрыт. Следи за каналом Анны - о новых форматах она расскажет первой.':(last?'Сегодня последний день набора - до 23:59 по Киеву.':'Ранняя цена закончилась. Набор закрывается 25 декабря в 23:59.');
+ document.querySelector('#tarify .ey').lastChild.textContent='Набор до 23:59 25 декабря';
+ const sk=document.querySelector('#sticky span');if(sk)sk.textContent='Набор до 25 декабря';
+ if(!closed){const tA=now()<new Date(CFG.TRIAL_STEP).getTime();$('trial').hidden=false;if(!tA){$('trp').textContent='€25';$('trn').textContent='до 23:59 25 декабря'}$('trb').href=(tA?CFG.TRIAL.A:CFG.TRIAL.B)||CFG.SUPPORT}}
 const end=new Date(early?CFG.EARLY_END:CFG.CLOSE).getTime();
 const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{const s=Math.max(0,(end-now())/1000);$('td').textContent=Math.floor(s/86400);$('th').textContent=pad(Math.floor(s%86400/3600));$('tm').textContent=pad(Math.floor(s%3600/60))};
