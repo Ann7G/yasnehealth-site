@@ -99,15 +99,20 @@ a{color:var(--brand)}
 (()=>{
 /* ====== НАСТРОЙКИ ====== */
 const CFG={
-  START:'2026-12-16',              // первый день дневника
-  END:'2026-12-20',                // последний день (включительно)
+  START:'2026-12-17',              // первый день дневника
+  END:'2026-12-19',                // последний день записей
+  CLOSE:'2026-12-20',              // до этого дня включительно можно смотреть итог и делиться
+  SALE_END:'2026-12-19',           // ранние цены до 23:59 этого дня
+  PROGRAM:'https://t.me/anna_ganzhul', // TODO: ссылка на оплату программы
   SHEET:'https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec',
   NEXT:'https://t.me/anna_ganzhul', // куда вести после 20.12
   SUPPORT:'https://t.me/anna_ganzhul'
 };
 const TG=window.Telegram&&Telegram.WebApp; const inTG=!!(TG&&TG.initData);
 if(TG){try{TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#12301F');TG.setBackgroundColor&&TG.setBackgroundColor('#F6F1E7')}catch(e){}}
-const TEST=/test/.test(location.hash+location.search)||!!(TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param==='test');
+const SP=String((TG&&TG.initDataUnsafe&&TG.initDataUnsafe.start_param)||(location.hash||location.search).replace(/^[#?](startapp=)?/,'')).toLowerCase();
+const TEST=/test/.test(SP);
+const PAID=/^p/.test(SP);
 const PFX=TEST?'t_':'';
 const hap=t=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged()}catch(e){}};
 
@@ -161,7 +166,7 @@ async function init(){
   for(const d of DAYS)await loadDay(key(d));
   const tk=key(today); S.day=DAYS.find(d=>key(d)===tk)?tk:key(DAYS[Math.min(DAYS.length-1,Math.max(0,DAYS.filter(d=>d<=today).length-1))]);
   S.early=today<start&&!TEST;
-  if(today>end&&!TEST){S.view='closed'} else if(!S.meta.seen){S.view='welcome'}
+  if(today>parse(CFG.CLOSE)&&!TEST){S.view='closed'} else if(!S.meta.seen){S.view='welcome'}
   render();
 }
 
@@ -177,24 +182,24 @@ function render(){
   if(S.view==='welcome')a.innerHTML=welcome();
   else if(S.view==='closed')a.innerHTML=closed();
   else if(S.view==='res')a.innerHTML=header('Мой итог','что я заметила')+'<div class="wrap">'+result()+'</div>'+nav();
-  else a.innerHTML=header('Дневник лёгкости','5 дней, чтобы увидеть себя')+'<div class="wrap">'+dayView()+'</div>'+nav();
+  else a.innerHTML=header('Дневник лёгкости','3 дня, чтобы увидеть себя')+'<div class="wrap">'+dayView()+'</div>'+nav();
   bind();
 }
 
-function welcome(){return header('Дневник лёгкости','5 дней, чтобы увидеть себя')+`<div class="wrap">
+function welcome(){return header('Дневник лёгкости','3 дня, чтобы увидеть себя')+`<div class="wrap">
  <div class="card"><h3>Привет! Это твой личный дневник 🤍</h3>
  <p class="sub" style="margin-top:6px">Он покажет, как еда влияет именно на тебя: на лёгкость, сон и энергию. Это не оценка - просто наблюдение.</p>
  <ol class="steps"><li>После еды отметь, что было на тарелке и собрала ли ты её по правилу - 20 секунд.</li><li>Через 1-2 часа нажми, как ты себя чувствуешь.</li><li>Утром - как спала, вечером - была ли энергия к 16:00.</li></ol>
- <p class="sub">16-20 декабря, 5 дней. Уже через 3 дня дневник покажет твою закономерность.</p></div>
+ <p class="sub">17, 18 и 19 декабря. Через 3 дня дневник покажет твою закономерность.</p></div>
  <div class="card"><h3>Только твоё</h3><p class="sub" style="margin:4px 0 0">Записи хранятся в твоём аккаунте${inTG?' Telegram':' на этом телефоне'}. Никто их не видит, пока ты сама не решишь поделиться итогом.</p></div>
- <button class="btn b1" id="startBtn">Начать</button><p class="hint c" style="margin-top:10px">${S.early?'Записи откроются 16 декабря - в день первого эфира':'Дневник работает 16-20 декабря'}</p></div>`}
+ <button class="btn b1" id="startBtn">Начать</button><p class="hint c" style="margin-top:10px">${S.early?'Записи откроются 17 декабря - утром после первого эфира':'Дневник работает 17-19 декабря'}</p></div>`}
 
 function closed(){return header('Дневник завершён','спасибо, что была с нами')+`<div class="wrap">
- <div class="card"><h3>Практикум закончился 🤍</h3><p class="sub" style="margin-top:6px">Ты посмотрела на свою тарелку изнутри. Дальше - в программе и приложении YASNE: там это видно каждый день, с поддержкой.</p>
- <button class="btn b2" data-go="res" style="margin-bottom:10px">Посмотреть мой итог</button><a class="btn b1" href="${CFG.NEXT}">Продолжить с Анной</a></div></div>`}
+ <div class="card"><h3>Практикум закончился 🤍</h3><p class="sub" style="margin-top:6px">Ты посмотрела на свою тарелку изнутри - и это уже шаг к себе. Программа стартовала 21 декабря. Следи за каналом Анны: о следующем потоке она расскажет там первой.</p>
+ <button class="btn b2" data-go="res" style="margin-bottom:10px">Посмотреть мой итог</button><a class="btn b1" href="${CFG.NEXT}">Канал Анны</a></div></div>`}
 
 function dayView(){
-  if(S.early)return `<div class="card"><h3>Дневник откроется 16 декабря</h3><p class="sub" style="margin:4px 0 0">В день первого эфира. Вечером 16-го собери первую тарелку по правилу - и отметь её здесь.</p></div>`;
+  if(S.early)return `<div class="card"><h3>Дневник откроется 17 декабря</h3><p class="sub" style="margin:4px 0 0">На эфире 16 декабря Анна покажет правило тарелки. А утром 17-го ты отметишь здесь свою первую тарелку.</p></div>`;
   const d=S.data[S.day];
   const meals=d.meals.map((m,i)=>{const mm=MEALS.find(x=>x[0]===m.t)||MEALS[0];
     const rule={yes:['g','по правилу'],part:['y','частично'],no:['r','не по правилу']}[m.rule]||null;
@@ -269,9 +274,30 @@ function result(){
    <div><div class="big" style="color:#8a6a2f">${s.no.n?pct(s.no.easy,s.no.n)+'%':'—'}</div><small>не по правилу · ${s.no.easy} из ${s.no.n}</small><div class="bar"><i style="width:${pct(s.no.easy,s.no.n)}%;background:#c9a646"></i></div></div></div>
    ${s.yes.sweet+s.no.sweet?`<p class="sub" style="margin:12px 0 0">Тянуло на сладкое: после тарелок по правилу - ${s.yes.sweet} раз, без правила - ${s.no.sweet}</p>`:''}</div>
   <div class="card"><h3>Сон и энергия</h3><p class="sub" style="margin:4px 0 0">Хорошо спала: ${s.sleepGood} из ${s.sleepN} ${pl(s.sleepN,['ночи','ночей','ночей'])} · энергия к 16:00: ${s.enHigh} из ${s.enN} ${pl(s.enN,['дня','дней','дней'])}</p></div>
-  <div class="card"><h3>${s.days>=5?'Все 5 дней заполнены 🤍':`Заполнено дней: ${s.days} из 5`}</h3><p class="sub" style="margin:4px 0 12px">${ready?'Сохрани этот экран скриншотом - это твой итог. Захочешь - поделись им с Анной.':'Для гарантии нужно минимум 3 дня - осталось '+(3-s.days)+' '+pl(3-s.days,['день','дня','дней'])+'.'}</p>
+  <div class="card"><h3>${s.days>=3?'Все 3 дня заполнены 🤍':`Заполнено дней: ${s.days} из 3`}</h3><p class="sub" style="margin:4px 0 12px">${ready?'Сохрани этот экран скриншотом - это твой итог. Захочешь - поделись им с Анной.':'Осталось '+(3-s.days)+' '+pl(3-s.days,['день','дня','дней'])+' - и итог станет точным.'+(PAID?' Для гарантии нужно заполнить все 3 дня.':'')}</p>
    <button class="btn b3" id="shareBtn" ${s.total?'':'disabled style="opacity:.5"'}>Поделиться итогом с Анной</button>
-   <p class="hint c" style="margin-top:8px">По желанию. Анна увидит только цифры итога и твой ник.</p></div>`;
+   <p class="hint c" style="margin-top:8px">По желанию. Анна увидит только цифры итога и твой ник.</p></div>`+((today>=parse(CFG.SALE_END)||ready||TEST)?offer(s):'');
+}
+
+function offer(s){
+  const last=key(today)===key(parse(CFG.CLOSE)); const early=today<=parse(CFG.SALE_END);
+  const a=s.yes.n?pct(s.yes.easy,s.yes.n):null;
+  const head=a!==null&&a>0?`За 3 дня ты увидела: по правилу тебе легко в ${a}% случаев.`:'За 3 дня ты посмотрела на свою тарелку изнутри.';
+  return `<div class="card insight" style="margin-top:4px"><div class="hand">а теперь представь 48 дней</div>
+  <p style="margin:8px 0 0;font:700 18px/1.4 Manrope">${head} Это 3 дня. Что будет за 48?</p>
+  <p style="margin:10px 0 0;font-size:15px;opacity:.9">Нескольких дней хватает, чтобы почувствовать разницу. Чтобы она стала твоей новой нормой, нужны система и поддержка рядом. Поэтому я сделала программу.</p></div>
+  <div class="card"><div class="ey" style="font:700 11px Manrope;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)">Программа · 21 декабря - 6 февраля</div>
+  <h3 style="font:800 21px/1.2 Montserrat;margin:6px 0 10px">«Подари себе новую жизнь»</h3>
+  <ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.55">
+   <li>уроки Анны: одно действие на 15 минут в день</li>
+   <li>приложение YASNE - видишь свою тарелку изнутри каждый день</li>
+   <li>рецепты новогоднего стола - сразу после оплаты, чтобы встретить праздники легко</li>
+   <li>в GUIDED и VIP - группа, чек-ины и живые эфиры с Анной</li></ul>
+  ${PAID?`<div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:#e3f4ea;border:1px solid #bfe3cd"><b style="font:800 15px Manrope;color:#0f5a3c">Для тебя - участницы с записями:</b><p style="margin:4px 0 0;font-size:14px">499 грн, которые ты уже заплатила, вычтем из GUIDED или VIP при оплате до 23:59 19 декабря. Практикум для тебя получается бесплатным.</p></div>`:''}
+  <div style="margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--iv);border:1px solid var(--line);font-size:14px">
+   ${early?`<b>Ранняя цена - до 23:59 19 декабря:</b><br>SELF €60 · GUIDED €150 · VIP €590 <span class="muted">(всего 5 мест)</span><br><span class="muted">С 20 декабря - €69 · €169 · €679</span>`:`<b>${last?'Сегодня последний день набора.':''}</b><br>SELF €69 · GUIDED €169 · VIP €679<br><span class="muted">Набор закрывается 20 декабря в 23:59</span>`}</div>
+  <p class="sub" style="margin:10px 0 12px">Гарантия 7 дней: пройди первые 3 урока - если поймёшь, что это не твоё, вернём деньги.</p>
+  <a class="btn b1" href="${CFG.PROGRAM}">${early?'Хочу в программу по ранней цене':'Хочу в программу'}</a></div>`;
 }
 function openShare(){
   const s=stats();
