@@ -39,12 +39,12 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;
 <script>
 const CFG={
   PAID_TG:"https://t.me/+h3zvU1ktOeJhZDgy", // приглашение в канал «записи и бонусы»
-  SHEET:""                              // адрес Google Apps Script (тот же, что на лендинге)
+  SHEET:"https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec"                              // адрес Google Apps Script (тот же, что на лендинге)
 };
 const Q=[
  {q:'Что сейчас больше всего мешает?',o:['Срываюсь вечером на сладкое','Не знаю, что есть, чтобы было легко','Вес возвращается после диет','Нет сил уже к обеду']},
  {q:'Сколько тебе лет?',o:['До 30','30-39','40-49','50 и больше']},
- {q:'Какой вопрос задать Ане на эфире?',open:true}];
+ {q:'Какой вопрос задать Анне на эфире?',open:true}];
 const box=document.getElementById('q'),dots=[...document.querySelectorAll('.dots i')];let step=0,ans={};
 const params=Object.fromEntries(new URLSearchParams(location.search));
 function send(d){if(!CFG.SHEET)return Promise.resolve();d.ts=new Date().toISOString();
