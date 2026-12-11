@@ -124,6 +124,24 @@ ul.res .ic{color:var(--brand);margin-top:2px}
 .faq summary{font:800 17px Montserrat;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
 .faq p{margin:10px 0 0;color:#2c3d33}
 .center{text-align:center}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.hero .ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.35);padding:0;background:none}
+.hero .ph img{width:100%;height:100%;object-fit:cover}
+.alt{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.alt .card .ic{color:var(--brand);width:28px;height:28px;margin-bottom:8px}.alt b{display:block;font:800 16px Montserrat;margin-bottom:4px}.alt p{margin:0;font-size:14px;color:var(--muted)}
+.tar li.off{opacity:.42}.tar li.off span{text-decoration:line-through}
+.uah{font:600 14px Manrope;color:var(--soft);margin-top:2px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 220px;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:3/4;scroll-snap-align:start}.strip img{width:100%;height:100%;object-fit:cover}
+.revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:8px}
+.revs figure{flex:0 0 260px;margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid var(--lineD);background:#fff}
+.guar .who{display:flex;gap:12px;align-items:center;margin-top:12px}.guar .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;aspect-ratio:1}.guar .who .hand{font-size:40px;color:var(--brand)}
+.bapair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.bapair figure{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4}.bapair img{width:100%;height:100%;object-fit:cover}.bapair figcaption{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);font:700 12px Manrope;padding:3px 10px;border-radius:999px}
+.app{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.app figure{margin:0;border-radius:26px;overflow:hidden;border:1px solid var(--lineD);background:#fff}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fit .card h3{margin-bottom:8px}.fit ul{margin:0;padding-left:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .ph{max-width:360px}.alt,.app,.fit{grid-template-columns:1fr 1fr}.app{grid-template-columns:repeat(3,72%);overflow-x:auto}}
+@media(max-width:560px){.alt,.fit{grid-template-columns:1fr}}
 .foot{padding:30px 0 110px;font-size:13px;color:var(--muted);text-align:center}
 .foot a{color:var(--muted)}
 .sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,26,18,.92);backdrop-filter:blur(8px);display:flex;gap:12px;align-items:center;justify-content:center;transform:translateY(110%);transition:.3s;z-index:9}
@@ -133,16 +151,19 @@ ul.res .ic{color:var(--brand);margin-top:2px}
 
 <section class="dark hero">
   <div class="wrap">
+    <div>
     <span class="ey"><svg class="ic"><use href="#i-cal"/></svg>Программа · 48 дней · 21 декабря - 6 февраля</span>
     <h1>Подари себе новую жизнь</h1>
     <span class="hand">войди в 2027-й без диет</span>
-    <p class="lead">48 дней с Анной Ганжул и приложением YASNE: ты видишь свою тарелку изнутри, проходишь праздники легко и выходишь в февраль со своим планом на 2027-й.</p>
+    <p class="lead">48 дней с Анной Ганжул и приложением YASNE: больше энергии, лёгкость после еды и привычки, которые работают на молодость организма. Ты видишь свою тарелку изнутри, проходишь праздники легко и выходишь в февраль со своим планом на 2027-й.</p>
     <div class="chips">
       <span class="chip"><svg class="ic"><use href="#i-cal"/></svg>Старт 21 декабря</span>
       <span class="chip"><svg class="ic"><use href="#i-bolt"/></svg>Ранняя цена до 19 декабря</span>
       <span class="chip"><svg class="ic"><use href="#i-clock"/></svg>15 минут в день</span>
     </div>
     <a class="btn b1" href="#tarify">Выбрать тариф <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="ph"><img src="../detox/img/anna_about.jpg" alt="Анна Ганжул"></div>
   </div>
 </section>
 
@@ -161,13 +182,41 @@ ul.res .ic{color:var(--brand);margin-top:2px}
 
 <section style="padding-top:0">
   <div class="wrap">
+    <span class="ey"><svg class="ic"><use href="#i-leaf"/></svg>Не сидишь на диетах?</span>
+    <h2>Программа и для тебя</h2>
+    <p>Если тебе важны энергия, здоровье и молодость организма, половина программы - именно об этом.</p>
+    <div class="alt">
+      <div class="card"><svg class="ic"><use href="#i-bolt"/></svg><b>Энергия без кофе</b><p>Ровная энергия до вечера - без провалов после обеда.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-leaf"/></svg><b>Anti-age без мифов</b><p>Привычки, которые работают на молодость, - без БАДов и детоксов.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-moon"/></svg><b>Сон и утро</b><p>Свой утренний ритуал и время отбоя, чтобы просыпаться бодрой.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-globe"/></svg><b>Привычки долгожителей</b><p>Как едят люди из голубых зон - и как перенести это в свою жизнь.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="appblock">
+  <div class="wrap">
+    <span class="ey"><svg class="ic"><use href="#i-plate"/></svg>Приложение YASNE</span>
+    <h2>Сфотографировала тарелку - и видишь её изнутри</h2>
+    <p>YASNE показывает, что в тарелке, что с чем сочетается и как это работает на тебя. Плюс меню и рецепты на каждый день.</p>
+    <div class="app">
+      <figure><img src="img/app1.jpg" alt="Разбор тарелки в YASNE" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/app2.jpg" alt="Меню и рецепты YASNE" onerror="this.parentNode.remove()"></figure>
+      <figure><img src="img/app3.jpg" alt="Мой день в YASNE" onerror="this.parentNode.remove()"></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
     <span class="ey"><svg class="ic"><use href="#i-check"/></svg>Что будет у тебя к 6 февраля</span>
     <h2>Через 48 дней ты</h2>
     <ul class="res">
-      <li><svg class="ic"><use href="#i-check"/></svg><span>знаешь своё «зачем» и что держало тебя в старом весе - и оставила это в 2026-м</span></li>
+      <li><svg class="ic"><use href="#i-check"/></svg><span>знаешь своё «зачем» и что держало тебя в старых привычках - и оставила это в 2026-м</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>видишь свою тарелку изнутри и ешь по меню и рецептам YASNE - вкусно и сытно</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>прошла праздники без «всё сломалось» и без чувства вины после</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>знаешь, откуда твоя тяга к сладкому, и прошла неделю без сахара или мучного</span></li>
+      <li><svg class="ic"><use href="#i-check"/></svg><span>у тебя больше энергии днём и привычки, которые работают на молодость</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>у тебя свой утренний ритуал, время отбоя, движение и способ войти в ресурсное состояние</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>видишь свои изменения в 4 чек-инах и на фото тарелки дня 1 и дня 45</span></li>
       <li><svg class="ic"><use href="#i-check"/></svg><span>видишь свою жизнь через 3 года и держишь в руках стратегию на 2027-й <span class="small">(GUIDED и VIP)</span></span></li>
@@ -188,6 +237,8 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <div class="row"><div class="d">8-20 января</div><div><b>Энергия</b><p>Утро, сон, движение, ресурсное состояние и anti-age привычки.</p></div></div>
       <div class="row"><div class="d">21 января - 6 февраля</div><div><b>Новая я</b><p>Твоя жизнь через 3 года, стратегия на 2027-й и финальный эфир.</p></div></div>
     </div>
+    <p class="small" style="margin-top:26px">Куда ты идёшь - решаешь ты. Я иду к своей жизни так:</p>
+    <div class="strip"><figure><img src="../detox/img/life_bali.jpg" alt="" loading="lazy"></figure><figure><img src="../detox/img/life_iceland.jpg" alt="" loading="lazy"></figure><figure><img src="../detox/img/life_lavender.jpg" alt="" loading="lazy"></figure><figure><img src="../detox/img/life_venice.jpg" alt="" loading="lazy"></figure><figure><img src="../detox/img/life_cappadocia.jpg" alt="" loading="lazy"></figure><figure><img src="../detox/img/life_singapore.jpg" alt="" loading="lazy"></figure></div>
   </div>
 </section>
 
@@ -204,6 +255,15 @@ ul.res .ic{color:var(--brand);margin-top:2px}
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <span class="ey"><svg class="ic"><use href="#i-check"/></svg>Отзывы</span>
+    <h2>Отзывы о работе со мной</h2>
+    <p class="small">листай →</p>
+    <div class="revs"><figure><img src="../detox/img/aboutrev1.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev2.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev3.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev4.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev5.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev6.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev7.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev8.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev9.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure><figure><img src="../detox/img/aboutrev10.jpg" alt="Отзыв о работе с Анной" loading="lazy"></figure></div>
+  </div>
+</section>
+
 <section class="dark" id="tarify">
   <div class="wrap">
     <div class="center">
@@ -215,7 +275,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
     <div class="tars">
       <div class="tar">
         <h3>SELF</h3><p class="for">Сама, в своём темпе - уроки, приложение и праздники без тяжести</p>
-        <div class="p"><span class="np">€60</span><s>€69</s></div><p class="later">с 20 декабря - €69</p>
+        <div class="p"><span class="np">€60</span><s>€69</s></div><p class="uah" data-late="≈ 3 420 грн">≈ 2 970 грн</p><p class="later">с 20 декабря - €69</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>8 уроков + урок «YASNE за 7 минут», челленджи и практики</span><i>€90</i></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Приложение YASNE на 2 месяца</span><i>€66</i></li>
@@ -223,6 +283,9 @@ ul.res .ic{color:var(--brand);margin-top:2px}
           <li><svg class="ic"><use href="#i-check"/></svg><span>«Карта 2027» и лист «Мой план на 2027 год»</span><i>€48</i></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Вебинар «Как войти в ресурсное состояние»</span><i>€50</i></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Праздничный эфир 30 декабря</span><i>подарок</i></li>
+          <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Группа потока и чек-ины</span></li>
+          <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Эфир «Вопрос-ответ» с Анной</span></li>
+          <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Сессия «Моя жизнь через 3 года»</span></li>
         </ul>
         <div class="val"><span>Ценность</span><b>€293</b></div>
         <a class="btn b2 pay" data-t="SELF" href="#">Выбрать SELF</a>
@@ -230,7 +293,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <div class="tar hot">
         <span class="lbl">Выбирают чаще всего</span>
         <h3>GUIDED</h3><p class="for">С Анной и группой: эфиры, чек-ины и поддержка, чтобы дойти до конца</p>
-        <div class="p"><span class="np">€150</span><s>€169</s></div><p class="later">с 20 декабря - €169</p>
+        <div class="p"><span class="np">€150</span><s>€169</s></div><p class="uah" data-late="≈ 8 370 грн">≈ 7 430 грн</p><p class="later">с 20 декабря - €169</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Всё из SELF, приложение YASNE на 3 месяца</span><i>€326</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Группа потока и чек-ины</span><i>€120</i></li>
@@ -239,13 +302,15 @@ ul.res .ic{color:var(--brand);margin-top:2px}
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Бонус-гайд «Белок: сколько, где и с чем»</span><i>€49</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Утренние медитации Анны</span><i>€49</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Бонус-урок «Anti-age привычки: биохакинг без мифов»</span><i>подарок</i></li>
+          <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Личная консультация с Анной</span></li>
+          <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Твоя стратегия на 2027-й</span></li>
         </ul>
         <div class="val"><span>Ценность</span><b>€904</b></div>
         <a class="btn b1 pay" data-t="GUIDED" href="#">Выбрать GUIDED</a>
       </div>
       <div class="tar">
         <h3>VIP <span class="seats">5 мест</span></h3><p class="for">Лично с Анной: консультация и твоя стратегия на 2027-й</p>
-        <div class="p"><span class="np">€590</span><s>€679</s></div><p class="later">с 20 декабря - €679</p>
+        <div class="p"><span class="np">€590</span><s>€679</s></div><p class="uah" data-late="≈ 33 610 грн">≈ 29 210 грн</p><p class="later">с 20 декабря - €679</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Всё из GUIDED, приложение YASNE на 6 месяцев</span><i>€1 003</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Личная консультация с Анной после погружения, 60 минут</span><i>€200</i></li>
@@ -267,7 +332,8 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <div class="seal"><span><b>7</b>дней<br>гарантии</span></div>
       <div><h2 style="font-size:30px;margin-bottom:10px">Я уверена в этой системе</h2>
       <p>Она работает на мне и на моих клиентках. Поэтому риск беру на себя: пройди первые 3 урока и сделай задания до 27 декабря. Если почувствуешь, что это не твоё, напиши нам до 28 декабря - и я верну деньги.</p>
-      <p class="small" style="margin:0">Подробно - в <a href="../detox/oferta.html">оферте</a> и <a href="../detox/refund.html">условиях возврата</a>.</p></div>
+      <p class="small" style="margin:0">Подробно - в <a href="../detox/oferta.html">оферте</a> и <a href="../detox/refund.html">условиях возврата</a>.</p>
+      <div class="who"><img src="../detox/img/anna_about.jpg" alt=""><span class="hand">Анна</span></div></div>
     </div>
   </div>
 </section>
@@ -284,6 +350,17 @@ ul.res .ic{color:var(--brand);margin-top:2px}
         <div><b>С 2019</b><span>изучаю питание и здоровье</span></div>
         <div><b>900+</b><span>часов работы с женщинами</span></div>
       </div>
+      <div class="bapair"><figure><img src="../detox/img/anna_before.jpg" alt="Анна до" loading="lazy"><figcaption>До</figcaption></figure><figure><img src="../detox/img/anna_after.jpg" alt="Анна после" loading="lazy"><figcaption>После</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Подойдёт ли тебе программа</h2>
+    <div class="fit">
+      <div class="card"><h3>Для тебя, если</h3><ul><li>устала от диет и «с понедельника» и хочешь систему, которая работает в обычный день</li><li>хочешь больше энергии, лёгкость после еды и привычки, которые работают на молодость</li><li>хочешь встретить праздники легко и войти в 2027-й с планом</li><li>готова уделять себе 15 минут в день</li></ul></div>
+      <div class="card"><h3>Не для тебя, если</h3><ul><li>ищешь «минус 10 кг за неделю»</li><li>питание тебе назначает врач из-за заболевания</li><li>не готова ничего менять в своём дне</li></ul></div>
     </div>
   </div>
 </section>
@@ -293,6 +370,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
     <h2>Вопросы</h2>
     <details><summary>У меня мало времени. Я успею?</summary><p>Урок - это запись, которую смотришь, когда удобно, и одно действие до 15 минут. Главное каждый день - есть по YASNE и заносить еду в приложение, это пара минут.</p></details>
     <details><summary>Я буду в поездке на праздниках</summary><p>Программа работает с телефона. Уроки в записи, приложение всегда с тобой, а 1-4 января - мягкий режим без уроков.</p></details>
+    <details><summary>Мне не нужно худеть - мне подойдёт?</summary><p>Да. Половина программы - про энергию, сон, движение и anti-age привычки. Система YASNE работает на здоровье и молодость, а не только на вес.</p></details>
     <details><summary>Это очередная диета?</summary><p>Нет. Ты учишься понимать свою тарелку: что с чем сочетать и как это влияет на тебя. Это знание остаётся с тобой после программы.</p></details>
     <details><summary>Нужно ли что-то покупать, кроме тарифа?</summary><p>Нет. Приложение YASNE входит в тариф: 2, 3 или 6 месяцев в зависимости от формата.</p></details>
     <details><summary>Я пропущу эфир - что делать?</summary><p>Все эфиры остаются в записи в канале потока.</p></details>
@@ -317,7 +395,7 @@ const $=id=>document.getElementById(id);
 const now=()=>Date.now(), early=now()<new Date(CFG.EARLY_END).getTime(), closed=now()>new Date(CFG.CLOSE).getTime();
 const links=early?CFG.PAY:CFG.PAY_LATE;
 document.querySelectorAll('.pay').forEach(a=>{const u=links[a.dataset.t];a.href=u||CFG.SUPPORT;if(closed){a.textContent='Набор закрыт';a.removeAttribute('href');a.style.opacity=.5}});
-if(!early){document.querySelectorAll('.tar').forEach(t=>{const s=t.querySelector('.p s'),n=t.querySelector('.np');n.textContent=s.textContent;s.remove();t.querySelector('.later').textContent='ранняя цена закончилась'});
+if(!early){document.querySelectorAll('.tar').forEach(t=>{const s=t.querySelector('.p s'),n=t.querySelector('.np');n.textContent=s.textContent;s.remove();const ua=t.querySelector('.uah');if(ua)ua.textContent=ua.dataset.late;t.querySelector('.later').textContent='ранняя цена закончилась'});
  $('tnote').textContent=closed?'Набор закрыт. Следи за каналом Анны - о следующем потоке она расскажет первой.':'Сегодня последний день набора - до 23:59 по Киеву.'}
 const end=new Date(early?CFG.EARLY_END:CFG.CLOSE).getTime();
 const pad=n=>String(n).padStart(2,'0');
