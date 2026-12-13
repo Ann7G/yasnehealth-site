@@ -35,10 +35,11 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;
   <p id="txt" style="margin:0 0 6px">Сейчас откроем тебе доступ: уроки, приложение YASNE и новогодние рецепты.</p>
   <p class="small" style="margin:0">Нажми кнопку и отправь сообщение - номер заказа уже вставлен. Мы ответим и пришлём всё в течение нескольких часов.</p>
   <label class="small" for="promo" style="display:block;margin:16px 0 6px">Промокод партнёра (если тебе его дали в салоне или сообществе)</label>
-  <input id="promo" type="text" autocomplete="off" placeholder="Например, САЛОН_ЛОТОС" style="width:100%;min-height:52px;border-radius:16px;border:2px solid #e2d8c5;padding:0 16px;font:16px Manrope;color:var(--ink);text-transform:uppercase">
+  <input id="promo" type="text" autocomplete="off" placeholder="Например, ЛОТОС" style="width:100%;min-height:52px;border-radius:16px;border:2px solid #e2d8c5;padding:0 16px;font:16px Manrope;color:var(--ink);text-transform:uppercase">
   <a class="btn" id="go" href="https://t.me/anna_ganzhul">Получить доступ в Telegram</a>
   <p class="small" style="margin:14px 0 0">Вопросы - <a href="mailto:yasnehealth@gmail.com">yasnehealth@gmail.com</a></p>
 </div>
+<script src="/partners.js"></script>
 <script>
 const SHEET="https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec";
 const P=Object.fromEntries(new URLSearchParams(location.search)), trial=P.t==='trial', order=P.orderReference||'';
@@ -48,9 +49,10 @@ const base=(trial?'Оплатила пробную неделю':'Оплатил
 const pi=document.getElementById('promo'), go=document.getElementById('go');
 const promo=()=>pi.value.trim().toUpperCase();
 const upd=()=>{go.href='https://t.me/anna_ganzhul?text='+encodeURIComponent(base+(promo()?'. Промокод партнёра: '+promo():''))};
+if(window.YASNE_PARTNER&&!pi.value)pi.value=YASNE_PARTNER.code;
 pi.addEventListener('input',upd);upd();
 const send=(extra)=>{try{fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({ts:new Date().toISOString(),type:trial?'trial':'program',order},extra||{}))})}catch(e){}};
-send();
+send(promo()?{promo:promo()}:{});
 go.addEventListener('click',()=>{if(promo())send({promo:promo()})});
 </script>
 </body>
