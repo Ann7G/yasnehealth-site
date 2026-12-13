@@ -51,7 +51,10 @@ const promo=()=>pi.value.trim().toUpperCase();
 const upd=()=>{go.href='https://t.me/anna_ganzhul?text='+encodeURIComponent(base+(promo()?'. Промокод партнёра: '+promo():''))};
 if(window.YASNE_PARTNER&&!pi.value)pi.value=YASNE_PARTNER.code;
 const gb=document.createElement('a');gb.className='btn';gb.href='/detox/vip-podarki/';gb.textContent='🎁 Забрать подарки';gb.style.cssText='display:none;margin-top:12px';pi.insertAdjacentElement('afterend',gb);
-const gift=()=>{gb.style.display=promo().length>=3?'flex':'none'};
+const gm=document.createElement('p');gm.className='small';gm.style.cssText='margin:8px 0 0;display:none';gb.insertAdjacentElement('afterend',gm);
+let gt;const gift=()=>{clearTimeout(gt);const v=promo();if(v.length<3){gb.style.display='none';gm.style.display='none';return}
+ gt=setTimeout(()=>yasneCheckPartner(v).then(n=>{gb.style.display=n?'flex':'none';gm.style.display='block';
+  gm.textContent=n?('Подарок от '+n.g+' 🤍'):'Такого кода нет. Проверь написание - или просто отправь сообщение: мы проверим код вручную.'}),300)};
 pi.addEventListener('input',()=>{upd();gift()});upd();gift();
 const send=(extra)=>{try{fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({ts:new Date().toISOString(),type:trial?'trial':'program',order},extra||{}))})}catch(e){}};
 send(promo()?{promo:promo()}:{});
