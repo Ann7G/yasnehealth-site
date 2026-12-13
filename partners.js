@@ -15,6 +15,6 @@
   var n=P[code], b=document.createElement('div');
   b.setAttribute('role','note');
   b.style.cssText='position:sticky;top:0;z-index:50;background:#A0E4BE;color:#0A1A12;font:600 15px/1.4 Manrope,sans-serif;padding:12px 18px;text-align:center';
-  b.textContent='🎁 '+(n?'Подарок от '+n+': ':'Подарок от партнёра YASNE: ')+'записи практикума «Детокс от диет», 4 гайда и +1 месяц приложения YASNE при покупке программы. Придёт после оплаты.';
+  b.textContent='🎁 '+(n?'Подарок от '+n+': ':(/^\d+$/.test(code)?'Тебя пригласила подруга - для тебя подарок: ':'Подарок от партнёра YASNE: '))+'записи практикума «Детокс от диет», 4 гайда и +1 месяц приложения YASNE при покупке программы. Придёт после оплаты.';
   document.body.insertBefore(b, document.body.firstChild);
 })();
