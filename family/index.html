@@ -61,7 +61,7 @@ document.documentElement.lang = LANG;
 const T = (ru, uk) => LANG === "uk" ? uk : ru;
 const app = document.getElementById("app");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num = (v, dec) => Number(v).toLocaleString(LANG === "uk" ? "uk-UA" : "ru-RU", {minimumFractionDigits: dec, maximumFractionDigits: dec}).replace(/ /g, " ");
+const num = (v, dec) => Number(v).toLocaleString(LANG === "uk" ? "uk-UA" : "ru-RU", {minimumFractionDigits: dec, maximumFractionDigits: dec}).replace(/\s/g, "\u00a0");
 const eur = v => num(v, Number(v) % 1 ? 2 : 0) + "\u00a0€";
 const uah = v => num(v, Number(v) % 1 ? 2 : 0) + "\u00a0грн";
 const date = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString(LANG === "uk" ? "uk-UA" : "ru-RU", {day: "numeric", month: "long"}); };
