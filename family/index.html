@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Семейный тариф YASNE</title>
+<meta name="theme-color" content="#0A1A12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* Семейный тариф – тексты Чата 2 (14.12, вычитка Чата 9, «да» Анны); стиль – как yasnehealth.com/detox */
+:root{--em1:#12301F;--em2:#0A1A12;--iv:#F6F1E7;--iv2:#EEE6D6;--mint:#A0E4BE;--mint2:#7fd3a6;--brand:#1F8F63;--ink:#0d1f16;--muted:#56695e;--line:#e2d8c5;--red:#b4472f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--iv);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Montserrat,system-ui,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px)}
+p{margin:0 0 12px}
+a{color:var(--brand)}
+.wrap{width:min(560px,100%);margin:0 auto;padding:0 20px}
+header{padding:22px 0 8px}
+header img{height:32px;width:auto}
+.hero{padding:22px 0 8px}
+.hero p{color:var(--muted);margin-top:12px}
+.cards{display:grid;gap:14px;margin:22px 0 8px}
+.card{display:block;position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px 18px 54px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.card input{position:absolute;left:20px;top:22px;width:20px;height:20px;accent-color:var(--brand)}
+.card:has(input:checked){border-color:var(--brand);box-shadow:0 8px 24px rgba(31,143,99,.15)}
+.price{font:800 22px/1.25 Montserrat,sans-serif}
+.price .uah{font:700 16px Manrope,sans-serif;color:var(--muted)}
+.sub{font-size:15px;color:var(--muted);margin-top:4px}
+.note{font-size:14px;color:var(--muted)}
+.upg{background:#fff;border:2px solid var(--brand);border-radius:22px;padding:18px 20px;margin:22px 0 8px}
+.check{display:flex;gap:12px;align-items:flex-start;margin:22px 0 14px;font-size:14.5px;line-height:1.5}
+.check input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:var(--brand)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font:800 16px/1.2 Montserrat,sans-serif;color:var(--ink);background:linear-gradient(180deg,#c3f4d8,var(--mint) 55%,var(--mint2));box-shadow:0 10px 30px rgba(127,211,166,.4),inset 0 1px 0 rgba(255,255,255,.75);text-decoration:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.hint{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+.msg{background:#fff;border-radius:22px;padding:22px;margin:26px 0}
+.msg.err{border:2px solid #f0c9bd}
+.msg h2{font-size:24px;margin-bottom:10px}
+footer{padding:34px 0 40px;font-size:13px;color:var(--muted);text-align:center}
+.hide{display:none!important}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap"><img src="logo.png" alt="YASNE health" width="162" height="32"></header>
+<main class="wrap" id="app"><div class="spin" role="status" aria-label="…"></div></main>
+<footer class="wrap" id="foot"></footer>
+<script>
+"use strict";
+const API = "https://app.yasnehealth.com/api/site";
+const Q = new URLSearchParams(location.search);
+const TOKEN = Q.get("t") || "";
+const LANG = Q.get("lang") === "uk" ? "uk" : "ru";
+document.documentElement.lang = LANG;
+const T = (ru, uk) => LANG === "uk" ? uk : ru;
+const app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = (v, dec) => Number(v).toLocaleString(LANG === "uk" ? "uk-UA" : "ru-RU", {minimumFractionDigits: dec, maximumFractionDigits: dec}).replace(/ /g, " ");
+const eur = v => num(v, Number(v) % 1 ? 2 : 0) + "\u00a0€";
+const uah = v => num(v, Number(v) % 1 ? 2 : 0) + "\u00a0грн";
+const date = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString(LANG === "uk" ? "uk-UA" : "ru-RU", {day: "numeric", month: "long"}); };
+
+function footer(q) {
+  const offer = q && q.offer_url, priv = q && q.privacy_url;
+  const a = (u, t) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
+  document.getElementById("foot").innerHTML =
+    T("ФОП Ганжул Анна Павловна", "ФОП Ганжул Анна Павлівна") + ", РНОКПП 3454703320 · yasnehealth@gmail.com · " +
+    a(offer, T("Договор", "Договір")) + " · " + a(priv, T("Политика конфиденциальности", "Політика конфіденційності"));
+}
+
+function expired() {
+  app.innerHTML = '<div class="msg err"><p>' + T(
+    "Эта ссылка уже не работает. Открой её заново из приложения: «Подписка» → «Семейный тариф».",
+    "Це посилання вже не працює. Відкрий його знову з застосунку: «Підписка» → «Сімейний тариф».") + '</p></div>';
+}
+
+function failed(retry) {
+  const box = document.getElementById("err");
+  box.innerHTML = '<div class="msg err"><p>' + T(
+    "Не получилось открыть оплату. Деньги не списаны. Попробуй ещё раз через минуту – или напиши нам: yasnehealth@gmail.com.",
+    "Не вдалося відкрити оплату. Кошти не списано. Спробуй ще раз за хвилину – або напиши нам: yasnehealth@gmail.com.") +
+    '</p><button class="btn" type="button" id="retry">' + T("Попробовать ещё раз", "Спробувати ще раз") + '</button></div>';
+  document.getElementById("retry").onclick = retry;
+}
+
+function consentHtml(q) {
+  const a = (u, t) => u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + t + '</a>' : t;
+  return '<label class="check"><input type="checkbox" id="ok"><span>' + T(
+    "Принимаю " + a(q.offer_url, "Договор") + " и " + a(q.privacy_url, "Политику конфиденциальности") +
+    ". Прошу начать оказание услуги сразу после оплаты и знаю, что право отказаться от Договора в течение 14 дней прекращается с момента получения доступа. Первую оплату можно вернуть в течение 3 дней после оплаты.",
+    "Приймаю " + a(q.offer_url, "Договір") + " і " + a(q.privacy_url, "Політику конфіденційності") +
+    ". Прошу розпочати надання послуги одразу після оплати й знаю, що право відмовитися від Договору протягом 14 днів припиняється з моменту отримання доступу. Першу оплату можна повернути протягом 3 днів після оплати.") +
+    '</span></label>';
+}
+
+async function pay(tier, btn) {
+  btn.disabled = true;
+  try {
+    const r = await fetch(API + "/pay", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({t: TOKEN, tier: tier, offer: true, lang: LANG})});
+    if (r.status === 403) return expired();
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.url) { location.href = j.url; return; }
+    if (r.ok && j.done) return done(true);
+    failed(() => pay(tier, btn));
+  } catch (e) { failed(() => pay(tier, btn)); }
+  btn.disabled = false;
+}
+
+function card(o, i, intro) {
+  const m3 = o.months === 3;
+  let price, sub;
+  if (intro && !m3) {
+    price = T("29,90 € в месяц", "29,90 € на місяць");
+    sub = T("первые 3 месяца, дальше – ", "перші 3 місяці, далі – ") + eur(o.next_amount) + " (" + uah(o.next_uah) + ") " + T("в месяц", "на місяць");
+  } else if (intro && m3) {
+    price = eur(o.amount) + " " + T("сразу за 3 месяца", "одразу за 3 місяці");
+    sub = T("дальше – ", "далі – ") + eur(o.next_amount) + " (" + uah(o.next_uah) + ") " + T("за 3 месяца", "за 3 місяці");
+  } else {
+    price = eur(o.amount) + " " + (m3 ? T("за 3 месяца", "за 3 місяці") : T("в месяц", "на місяць"));
+    sub = "";
+  }
+  return '<label class="card"><input type="radio" name="tier" value="' + esc(o.tier) + '"' + (i === 0 ? " checked" : "") + '>' +
+    '<div class="price">' + esc(price) + ' <span class="uah">· ' + esc(uah(o.uah)) + '</span></div>' +
+    (sub ? '<div class="sub">' + esc(sub) + '</div>' : "") + '</label>';
+}
+
+function render(q) {
+  footer(q);
+  const head = '<section class="hero"><h1>' + T("Семейный тариф YASNE", "Сімейний тариф YASNE") + '</h1><p>' + T(
+    "Одна подписка – до трёх профилей: твой и ещё двоих близких. Меню для всей семьи сразу, с учётом аллергий и вкусов каждого. Детям – от 3 лет.",
+    "Одна підписка – до трьох профілів: твій і ще двох близьких. Меню для всієї родини одразу, з урахуванням алергій і смаків кожного. Дітям – від 3 років.") + '</p></section>';
+  if (q.active) return done(true, head);
+  let body;
+  if (q.upgrade) {
+    const u = q.upgrade;
+    body = '<div class="upg"><p>' + (u.free ? T(
+        "Переход бесплатный – осталось совсем немного дней. Семейный включится сразу.",
+        "Перехід безкоштовний – залишилося зовсім мало днів. Сімейний увімкнеться одразу.") : T(
+        "У тебя сейчас тариф «Личный» до " + date(u.until) + ". Доплата за переход – " + eur(u.amount) + " (" + uah(u.uah) + "): разница в цене за оставшиеся дни. Семейный начнёт действовать сразу, дата окончания подписки не меняется. Дальше – по цене Семейного.",
+        "Зараз у тебе тариф «Особистий» до " + date(u.until) + ". Доплата за перехід – " + eur(u.amount) + " (" + uah(u.uah) + "): різниця в ціні за дні, що залишилися. Сімейний почне діяти одразу, дата закінчення підписки не змінюється. Далі – за ціною Сімейного.")) +
+      '</p></div>' + consentHtml(q) +
+      '<button class="btn" type="button" id="go" disabled>' + (u.free ? T("Перейти на Семейный", "Перейти на Сімейний") :
+        T("Доплатить ", "Доплатити ") + eur(u.amount)) + '</button>';
+  } else {
+    body = '<div class="cards">' + q.options.map((o, i) => card(o, i, q.intro)).join("") + '</div>' +
+      '<p class="note">' + T("Оплата в гривне – сумма выше спишется без изменений.", "Оплата в гривні – сума вище спишеться без змін.") + '</p>' +
+      consentHtml(q) + '<button class="btn" type="button" id="go" disabled>' + T("Перейти к оплате", "Перейти до оплати") + '</button>';
+  }
+  app.innerHTML = head + body + '<p class="hint" id="hint">' + T("Поставь отметку выше, чтобы перейти к оплате", "Постав позначку вище, щоб перейти до оплати") + '</p><div id="err"></div>';
+  const ok = document.getElementById("ok"), go = document.getElementById("go"), hint = document.getElementById("hint");
+  ok.onchange = () => { go.disabled = !ok.checked; hint.classList.toggle("hide", ok.checked); };
+  go.onclick = () => {
+    if (!ok.checked) return;
+    const sel = document.querySelector('input[name="tier"]:checked');
+    pay(q.upgrade ? q.upgrade.tier : (sel && sel.value), go);
+  };
+}
+
+function done(active, head) {
+  app.innerHTML = (head || "") + '<div class="msg"><h2>' + (active ? T("Готово! Семейный тариф включён", "Готово! Сімейний тариф увімкнено") : "") + '</h2>' +
+    (active ? '<p>' + T("Вернись в приложение – в разделе «Семья» можно добавить близких. Чек пришёл на почту, которую ты указала при оплате.",
+      "Повернись у застосунок – у розділі «Родина» можна додати близьких. Чек надійшов на пошту, яку ти вказала під час оплати.") + '</p>' +
+      '<a class="btn" href="https://t.me/yasne_health_bot">' + T("Вернуться в приложение", "Повернутися в застосунок") + '</a>'
+      : '<p>' + T("Оплата обрабатывается – обычно до минуты. Семейный включится сам.", "Оплата обробляється – зазвичай до хвилини. Сімейний увімкнеться сам.") + '</p><div class="spin"></div>') + '</div>';
+}
+
+async function load() {
+  if (!TOKEN) return expired();
+  try {
+    const r = await fetch(API + "/quote?t=" + encodeURIComponent(TOKEN) + "&lang=" + LANG);
+    if (r.status === 403 || r.status === 404) return expired();
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) {
+    app.innerHTML = '<div id="err"></div>';
+    failed(main);
+    return null;
+  }
+}
+
+async function waitPaid() {                 // вернулась с WayForPay: ждём колбэк до минуты
+  for (let i = 0; i < 20; i++) {
+    const q = await load();
+    if (!q) return;
+    footer(q);
+    if (q.active) return done(true);
+    if (i === 0) done(false);
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  const q = await load();
+  if (q) {
+    render(q);
+    document.getElementById("err").innerHTML = '<div class="msg err"><p>' + T(
+      "Оплата не прошла, деньги не списаны. Можно попробовать другую карту.",
+      "Оплата не пройшла, кошти не списано. Можна спробувати іншу картку.") + '</p></div>';
+  }
+}
+
+async function main() {
+  if (Q.get("paid") === "1") return waitPaid();
+  const q = await load();
+  if (q) render(q);
+}
+main();
+</script>
+</body>
+</html>
