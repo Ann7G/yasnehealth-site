@@ -48,6 +48,10 @@ section{padding:80px 0;position:relative}
 .ph.light{color:var(--muted);background:repeating-linear-gradient(135deg,#e6dcc9 0 12px,#f1e9da 12px 24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1483714933253385');fbq('track','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1483714933253385&ev=PageView&noscript=1"/></noscript>
+<!-- /Meta Pixel -->
 </head>
 <body data-partner-banner>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -427,5 +431,6 @@ addEventListener('scroll',()=>{const r=tar.getBoundingClientRect();st.classList.
 }
 </script>
 <script src="/partners.js"></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('.pay,#trb');if(!a||!window.fbq)return;var t=a.dataset.t||'TRIAL',v={SELF:60,GUIDED:150,VIP:590,TRIAL:15}[t];fbq('track','InitiateCheckout',{content_name:t,currency:'EUR',value:v});},true);</script>
 </body>
 </html>
