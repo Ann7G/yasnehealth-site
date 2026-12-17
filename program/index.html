@@ -106,7 +106,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
 .tar li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;font-size:14px;line-height:1.4;color:#e8efe9}
 .tar li .ic{width:18px;height:18px;color:var(--mint);margin-top:1px}.tar li i{font-style:normal;color:#9fb3a7;font-size:12px;white-space:nowrap}
 .tar li.plus{color:#fff;font-weight:700}
-.tar .val{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px;margin-bottom:16px;font-size:14px;color:var(--soft)}.tar .val b{color:#fff}
+.tar .val{display:flex;justify-content:space-between;align-items:center;background:rgba(160,228,190,.12);border-radius:12px;padding:10px 14px;margin:12px 0 16px;font-size:14px;color:var(--soft)}.tar .val b{color:#fff;font-size:18px}
 .tar .btn{width:100%}
 .seats{display:inline-block;margin-left:6px;font:700 12px Manrope;color:var(--ink);background:#f3d98b;border-radius:999px;padding:2px 8px;vertical-align:middle}
 .uniq{max-width:620px;margin:14px auto 0;font-size:15px;line-height:1.5;color:#e8efe9}
@@ -280,6 +280,7 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <div class="tar">
         <h3>SELF</h3><p class="for">Сама, в своём темпе - уроки, приложение и праздники без тяжести</p>
         <div class="p"><span class="np">€60</span><s>€69</s></div><p class="uah" data-late="≈ 3 420 грн">≈ 2 970 грн</p><p class="later">с 20 декабря - €69</p>
+        <div class="val"><span>Ценность</span><b>€305</b></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Программа 48 дней: 8 уроков в 6 блоках + урок «YASNE за 7 минут»</span><i>€150</i></li>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Твой личный ассистент по питанию YASNE на 2 месяца</span><i>€66</i></li>
@@ -289,13 +290,13 @@ ul.res .ic{color:var(--brand);margin-top:2px}
           <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Разборы и эфиры с Анной</span></li>
           <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Сессия глубокого погружения и стратегия на 2027 год</span></li>
         </ul>
-        <div class="val"><span>Ценность</span><b>€305</b></div>
         <a class="btn b2 pay" data-t="SELF" href="#">Выбрать SELF</a>
       </div>
       <div class="tar hot">
         <span class="lbl">Рекомендую</span>
         <h3>GUIDED</h3><p class="for">С Анной и группой: сессия глубокого погружения, стратегия на 2027 год, разборы и эфиры</p>
         <div class="p"><span class="np">€150</span><s>€169</s></div><p class="uah" data-late="≈ 8 370 грн">≈ 7 430 грн</p><p class="later">с 20 декабря - €169</p>
+        <div class="val"><span>Ценность</span><b>€1 734</b></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Всё из SELF</span><i>€305</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Фирменная сессия глубокого погружения с Анной</span><i>€500</i></li>
@@ -309,19 +310,18 @@ ul.res .ic{color:var(--brand);margin-top:2px}
           <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Личная консультация с Анной</span></li>
           <li class="off"><svg class="ic"><use href="#i-x"/></svg><span>Ответы в течение 24 часов</span></li>
         </ul>
-        <div class="val"><span>Ценность</span><b>€1 734</b></div>
         <a class="btn b1 pay" data-t="GUIDED" href="#">Выбрать GUIDED</a>
       </div>
       <div class="tar">
         <h3>VIP <span class="seats">5 мест</span></h3><p class="for">Лично с Анной: консультация 1 час и ответы в течение 24 часов</p>
         <div class="p"><span class="np">€590</span><s>€679</s></div><p class="uah" data-late="≈ 33 610 грн">≈ 29 210 грн</p><p class="later">с 20 декабря - €679</p>
+        <div class="val"><span>Ценность</span><b>€2 283</b></div>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg><span>Всё из GUIDED</span><i>€1 734</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Личная консультация с Анной, 1 час</span><i>€250</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>Анна отвечает в течение 24 часов в будни</span><i>€200</i></li>
           <li class="plus"><svg class="ic"><use href="#i-check"/></svg><span>YASNE ещё +3 месяца (всего 6)</span><i>€99</i></li>
         </ul>
-        <div class="val"><span>Ценность</span><b>€2 283</b></div>
         <a class="btn b2 pay" data-t="VIP" href="#">Выбрать VIP</a>
       </div>
     </div>
@@ -332,7 +332,6 @@ ul.res .ic{color:var(--brand);margin-top:2px}
       <div class="tp"><b id="trp">€15</b><span id="trn">до 23:59 21 декабря, потом €25</span></div>
       <a class="btn b2" id="trb" href="#">Взять пробную неделю</a>
     </div>
-    <div class="credit"><b>Была на практикуме с записями за 499 грн?</b> Эти деньги вычтем из GUIDED или VIP при оплате до 23:59 19 декабря. Ссылка со скидкой - в канале практикума.</div>
     <p class="small center" style="margin-top:14px">Цены в евро, оплата в гривне по курсу на момент оплаты. Карта, Apple Pay, Google Pay.</p>
   
     <div id="bron" class="card" style="display:none;margin-top:28px;border:2px solid var(--mint);text-align:center">
