@@ -272,7 +272,7 @@ $$('input[name=type]').forEach(r=>r.addEventListener('change',bizf));
 $('#f').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
  try{fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({ts:new Date().toISOString(),type:'partner_application'},d))})}catch(x){}
  const t='Заявка в партнёры YASNE health\n'+(d.type==='biz'?'Бизнес-партнёр':'Рекомендую подругам')+'\nИмя: '+d.name+(d.org?'\nОрганизация: '+d.org:'')+(d.city?'\nГород: '+d.city:'')+'\nКонтакт: '+d.contact+(d.ig?'\nInstagram: '+d.ig:'')+(d.code?'\nЖелаемый код: '+d.code:'')+(d.about?'\nКому рекомендую: '+d.about:'');
- $('#fok').hidden=false; setTimeout(()=>location.href='https://t.me/anna_ganzhul?text='+encodeURIComponent(t),900)});
+ $('#fok').hidden=false; setTimeout(()=>location.href='https://t.me/annaganzhul?text='+encodeURIComponent(t),900)});
 /* сертификат */
 const cv=$('#cv'), ctx=cv.getContext('2d'); let logo=null, partner=null, code='';
 const LI=new Image(); LI.src='img/logo_ivory.png';

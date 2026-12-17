@@ -36,7 +36,7 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;
   <p class="small" style="margin:0">Нажми кнопку и отправь сообщение - номер заказа уже вставлен. Мы ответим и пришлём всё в течение нескольких часов.</p>
   <label class="small" for="promo" style="display:block;margin:16px 0 6px">Промокод партнёра (если тебе его дали в салоне, сообществе или подруга)</label>
   <input id="promo" type="text" autocomplete="off" placeholder="Например, ЛОТОС" style="width:100%;min-height:52px;border-radius:16px;border:2px solid #e2d8c5;padding:0 16px;font:16px Manrope;color:var(--ink);text-transform:uppercase">
-  <a class="btn" id="go" href="https://t.me/anna_ganzhul">Получить доступ в Telegram</a>
+  <a class="btn" id="go" href="https://t.me/annaganzhul">Получить доступ в Telegram</a>
   <p class="small" style="margin:14px 0 0">Вопросы - <a href="mailto:yasnehealth@gmail.com">yasnehealth@gmail.com</a></p>
 </div>
 <script src="/partners.js"></script>
@@ -48,7 +48,7 @@ if(trial){document.getElementById('hand').textContent='ты на пробной 
 const base=(trial?'Оплатила пробную неделю':'Оплатила программу «Подари себе новую жизнь»')+(order?'. Заказ '+order:'');
 const pi=document.getElementById('promo'), go=document.getElementById('go');
 const promo=()=>pi.value.trim().toUpperCase();
-const upd=()=>{go.href='https://t.me/anna_ganzhul?text='+encodeURIComponent(base+(promo()?'. Промокод партнёра: '+promo():''))};
+const upd=()=>{go.href='https://t.me/annaganzhul?text='+encodeURIComponent(base+(promo()?'. Промокод партнёра: '+promo():''))};
 if(window.YASNE_PARTNER&&!pi.value)pi.value=YASNE_PARTNER.code;
 const gb=document.createElement('a');gb.className='btn';gb.href='/detox/vip-podarki/';gb.textContent='🎁 Забрать подарки';gb.style.cssText='display:none;margin-top:12px';pi.insertAdjacentElement('afterend',gb);
 const gm=document.createElement('p');gm.className='small';gm.style.cssText='margin:8px 0 0;display:none';gb.insertAdjacentElement('afterend',gm);

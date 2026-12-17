@@ -34,14 +34,14 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid #e2d8c5;
   <p style="margin:0 0 10px">Скидка <b>−10% к ранней цене</b> сохраняется за тобой. 1000 грн уже засчитаны в стоимость программы.</p>
   <p style="margin:0 0 10px">Остаток нужно доплатить <b>до 19 декабря, 23:59 по Киеву</b>. Ссылку на доплату пришлём тебе в Telegram.</p>
   <p class="small" style="margin:0">Нажми кнопку и отправь сообщение - номер заказа уже вставлен. Напиши, какой тариф выбираешь: SELF, GUIDED или VIP.</p>
-  <a class="btn" id="go" href="https://t.me/anna_ganzhul">Написать Анне в Telegram</a>
+  <a class="btn" id="go" href="https://t.me/annaganzhul">Написать Анне в Telegram</a>
   <p class="small" style="margin:14px 0 0">Если банк отклонил оплату, бронь не прошла - <a href="/program/#bron">попробуй ещё раз</a>.</p>
   <p class="small" style="margin:8px 0 0">Старт программы - 21 декабря. Вопросы - <a href="mailto:yasnehealth@gmail.com">yasnehealth@gmail.com</a></p>
 </div>
 <script>
 const SHEET="https://script.google.com/macros/s/AKfycbxDcYx1LWPQfhNbT8jfGYxWS4DOEnqk5KzZp5pW0jPJAY8Tmky-MBt-5X4jTXBRpayE/exec";
 const P=Object.fromEntries(new URLSearchParams(location.search)), order=P.orderReference||'';
-document.getElementById('go').href='https://t.me/anna_ganzhul?text='+encodeURIComponent('Я внесла бронь 1000 грн'+(order?'. Заказ '+order:'')+'. Мой тариф: ');
+document.getElementById('go').href='https://t.me/annaganzhul?text='+encodeURIComponent('Я внесла бронь 1000 грн'+(order?'. Заказ '+order:'')+'. Мой тариф: ');
 try{fetch(SHEET,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ts:new Date().toISOString(),type:'bron',order})})}catch(e){}
 </script>
 </body>
