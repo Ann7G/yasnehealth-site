@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Конспект · Вечер 1 · YASNE health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;600;700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="style.css"><meta name="theme-color" content="#12301F">
+<style>
+.prog{position:sticky;top:0;z-index:20;background:rgba(10,26,18,.92);backdrop-filter:blur(8px);margin:0 -16px;padding:10px 16px 8px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .4s}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font:700 12px Manrope,sans-serif;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(160,228,190,.45);color:var(--mint);text-decoration:none}
+.nav a.done{background:var(--mint);color:var(--ink)}
+section{scroll-margin-top:90px;margin-top:34px}
+.sn{font:700 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.card h3{margin-bottom:6px}.card p{margin:6px 0}
+.mark{display:flex;align-items:center;gap:10px;margin-top:14px;font:700 14px Manrope,sans-serif;color:var(--muted);cursor:pointer;user-select:none}
+.mark b{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.mark.on b{background:var(--mint);border-color:var(--mint)}.mark.on b::after{content:"✓";color:var(--ink);font-size:15px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.calc label{font:600 13px Manrope,sans-serif;color:var(--muted)}
+.calc input{width:100%;margin-top:4px;font:700 20px Montserrat;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.big{font:800 34px/1.1 Montserrat;color:#1d5a3b;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tabs button{font:700 13px Manrope,sans-serif;padding:8px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button.on{background:#1d5a3b;border-color:#1d5a3b;color:#fff}
+.tabp{margin-top:10px;padding:14px;border-radius:16px;background:#fff;font-size:15px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.yn{display:flex;gap:6px;flex:none}.yn button{font:700 13px Manrope,sans-serif;min-width:52px;padding:7px 10px;border-radius:99px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.yn button.on.by{background:#1d5a3b;border-color:#1d5a3b;color:#fff}.yn button.on.bn{background:#c9664a;border-color:#c9664a;color:#fff}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;background:#e8f6ee;font-weight:700;font-size:15px;display:none}
+.pl{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl:last-child{border-bottom:0}
+.pl img{width:110px;height:110px;object-fit:cover;border-radius:16px}
+.pl h4{margin:0;font:800 15px/1.25 Montserrat}
+.ans{display:none;margin-top:8px;font-size:14px;line-height:1.5}.ans b{display:block;margin-top:6px;font-family:Montserrat}
+.ok{color:#1d5a3b}.bad{color:#b0523a}
+.sm{font:700 13px Manrope,sans-serif;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);margin:8px 6px 0 0}
+.acc{border-bottom:1px solid var(--line)}.acc:last-child{border-bottom:0}
+.acc>button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:13px 0;cursor:pointer;color:var(--ink);font:800 15px/1.3 Montserrat}
+.acc>button em{font:700 12px Manrope,sans-serif;color:var(--muted);font-style:normal;flex:none;width:34px}
+.acc>button i{margin-left:auto;font-style:normal;color:var(--muted);transition:transform .2s}.acc.open>button i{transform:rotate(45deg)}
+.acc .in{display:none;padding:0 0 14px 44px;font-size:14.5px}.acc.open .in{display:block}
+.diy{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e8f6ee}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.tbl td:first-child{font-weight:700;width:30%}
+input[type=range]{width:100%;accent-color:#1d5a3b;margin-top:10px}
+.quote{font:italic 600 21px/1.35 Manrope,sans-serif;color:#fff;border-left:0;margin:0;padding:18px;border-radius:22px;background:rgba(160,228,190,.1)}
+#chk .q{padding:10px 12px;margin-top:8px}
+</style></head><body><div class="wrap">
+<div class="top"><a class="back" href="./">← Все подарки</a><span class="chip o">VIP</span></div>
+<img class="logo" src="img/logo.png" alt="YASNE health" style="height:26px;width:auto;display:block;margin-bottom:14px">
+<span class="chip">Конспект · Вечер 1 · 16 декабря</span>
+<h1 style="margin-top:12px">Еда без вины и понедельников</h1>
+<span class="hand">всё главное - в одном месте</span>
+<p class="lead">Проходи по шагам и отмечай «Готово» - прогресс сохранится на этом телефоне. Здесь есть калькулятор, проверка тарелки, игра и твоё задание.</p>
+
+<div class="prog"><div class="bar"><i id="pbar"></i></div><div class="nav" id="nav">
+<a href="#s1">Диеты</a><a href="#s2">Правило</a><a href="#s3">Проверка</a><a href="#s4">7 тарелок</a><a href="#s5">Ваши тарелки</a><a href="#s6">На завтра</a><a href="#s7">Система</a><a href="#s8">Задание</a></div></div>
+
+<section id="s1"><div class="sn">Шаг 1</div><h2>Почему диеты забирают молодость</h2>
+<div class="card"><h3>Калькулятор понедельников</h3><p class="muted">Сколько дней жизни ушло на ограничения?</p>
+<div class="calc"><label>Твой возраст<input id="age" type="number" inputmode="numeric" value="35" min="14" max="90"></label><label>Диет в год<input id="dpy" type="number" inputmode="numeric" value="2" min="0" max="12"></label></div>
+<div class="big" id="cres">-</div><p class="muted" id="csub" style="font-size:14px"></p>
+<p style="font-size:14px">Считаем с 17 лет, одна диета - около месяца. Это годы, которые могли быть про энергию и заботу о себе.</p></div>
+<div class="card"><h3>Что забирают диеты</h3>
+<table class="tbl"><tr><td>Снаружи</td><td>Сухая кожа, ломкие волосы и ногти, уходят мышцы, вес возвращается с довеском</td></tr><tr><td>Внутри</td><td>Усталость к обеду, плохой сон, «пищевой шум» весь день, вина и «всё или ничего»</td></tr></table>
+<p style="font-size:14.5px;margin-top:10px"><b>Вечерний голод начинается днём.</b> Кто днём почти не ел, вечером организм наверстывает. Это нормальная реакция, а не слабость.</p>
+<div class="mark" data-k="s1"><b></b>Готово, прочитала</div></div>
+<p class="quote" style="margin-top:16px">«Диета - это то, что заканчивается. Питание - то, что остаётся»</p></section>
+
+<section id="s2"><div class="sn">Шаг 2</div><h2>Первое правило: одна основа</h2>
+<div class="card"><p><b>Ты есть то, что ты ешь. С чем.</b> Одно правило - и после еды лёгкость и силы, а не желание прилечь.</p>
+<p style="font:800 17px/1.4 Montserrat;margin-top:12px">1 основа <span class="muted">+</span> овощи и зелень (не меньше половины) <span class="muted">+</span> немного жира</p>
+<p class="muted" style="font-size:14px">Энергия уходит не на переваривание, а на твой день.</p>
+<div class="tabs" id="tabs"><button class="on" data-t="0">Белковая основа</button><button data-t="1">Крахмалистая</button><button data-t="2">К любой основе</button></div>
+<div class="tabp" id="tabp"></div>
+<p style="font-size:13.5px" class="muted">Бобовые, грибы, орехи, авокадо и фрукты - особые правила, их разбираем в программе. Фрукты пока ешь отдельно.</p>
+<div class="mark" data-k="s2"><b></b>Готово, сделала скриншот</div></div></section>
+
+<section id="s3"><div class="sn">Шаг 3</div><h2>Проверь тарелку за 10 секунд</h2>
+<div class="card"><p class="muted">Ответь про свою последнюю тарелку:</p><div id="chk"></div><div class="res" id="chkres"></div>
+<div class="mark" data-k="s3"><b></b>Готово</div></div></section>
+
+<section id="s4"><div class="sn">Шаг 4</div><h2>Игра «7 тарелок» - ответы</h2>
+<p class="lead" style="font-size:15px">Сначала реши сама, потом открой ответ.</p>
+<div class="card" id="game"></div><div class="res" id="gres" style="background:rgba(160,228,190,.15);color:#fff"></div></section>
+
+<section id="s5"><div class="sn">Шаг 5</div><h2>Разбор ваших тарелок</h2>
+<p class="lead" style="font-size:15px">Тарелки участниц с эфира. Нажми, чтобы открыть разбор.</p>
+<div class="card" id="parts"></div></section>
+
+<section id="s6"><div class="sn">Шаг 6</div><h2>Твоя тарелка на завтра</h2>
+<div class="card"><h3>3 шаблона - просто повтори</h3>
+<table class="tbl"><tr><td>Первый приём</td><td>Белковая основа + овощи + зелень<br><span class="muted">Омлет + тушёный кабачок + укроп</span></td></tr><tr><td>Обед</td><td>Крахмалистая основа + овощи + масло<br><span class="muted">Гречка + тушёные овощи + оливковое масло</span></td></tr><tr><td>Ужин</td><td>Белковая основа + овощи + зелень<br><span class="muted">Запечённая рыба + брокколи + зелень</span></td></tr></table></div>
+<div class="card"><h3>Одна тарелка на всю семью</h3><p style="font-size:14.5px">Готовишь один раз: одна основа и большая сковорода овощей - на всех. Мужу порция больше, детям - по аппетиту. Отдельная «диетическая» еда не нужна.</p></div>
+<div class="card"><h3>Правило работает и в кафе</h3><p style="font-size:14.5px">Выбирай одну основу: рыба, мясо или яйца - и овощи вместо гарнира. Или крупа с овощами. Попроси замену: «Можно вместо картофеля салат или овощи гриль?» Фрукты и десерт - отдельным приёмом.</p>
+<div class="mark" data-k="s6"><b></b>Готово, выбрала тарелку на завтра</div></div></section>
+
+<section id="s7"><div class="sn">Шаг 7</div><h2>Вся система YASNE: 10 частей</h2>
+<p class="lead" style="font-size:15px">Одно правило - это совет. Вместе - система. Отмечай, что сделаешь уже сегодня.</p>
+<div class="card" id="sys"></div>
+<div class="card"><h3>Что даёт система - всё сразу</h3><p style="font-size:14.5px">Лёгкость после еды · ровная энергия до вечера · вес приходит в свою норму · кожа чище и ровнее · волосы и ногти растут лучше, когда витамины доходят · спокойный сон и меньше тяги к сладкому.</p>
+<a class="btn wide" style="margin-top:10px" href="https://yasnehealth.com/program/?from=konspekt1">Программа «Подари себе новую жизнь» →</a></div></section>
+
+<section id="s8"><div class="sn">Шаг 8</div><h2>Твоё задание</h2>
+<div class="card"><p><b>Собери одну тарелку по правилу.</b> Через 2 часа оцени лёгкость и энергию.</p>
+<label class="muted" style="font-size:14px">Лёгкость и энергия через 2 часа: <b id="rv" style="color:var(--ink)">5</b> из 10</label>
+<input type="range" id="rate" min="0" max="10" value="5">
+<p style="font-size:14px">Пришли фото тарелки и свою цифру в комментарии к посту в канале практикума - VIP-тарелки разберу первыми.</p>
+<div class="mark" data-k="s8"><b></b>Готово, собрала тарелку</div></div>
+<div class="card" style="background:rgba(160,228,190,.12);color:#fff;box-shadow:none;border:1.5px solid rgba(160,228,190,.35)"><span class="chip">Вечер 2 · 17 декабря · 19:00 по Киеву</span>
+<h3 style="margin-top:10px">Порядок еды и привычки долгожителей</h3><p style="font-size:14.5px;color:#dfe9e3">Тест «Твоя еда даёт силы или забирает?», в каком порядке есть и когда остановиться, как едят долгожители - anti-age без БАДов. И сюрприз для тех, кто вживую.</p></div>
+<p style="text-align:center;margin-top:28px"><img src="img/anna.jpg" alt="Анна Ганжул" style="width:64px;height:64px;border-radius:50%;border:3px solid var(--mint);object-fit:cover"><br><span class="hand" style="font-size:32px">Анна</span><span style="font-size:13px;color:#a9cdb8">Ясность начинается с заботы о себе 🤍</span></p></section>
+</div>
+<script>
+var S={};try{S=JSON.parse(localStorage.getItem('yk1')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('yk1',JSON.stringify(S))}catch(e){}prog()}
+var KEYS=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function prog(){var d=KEYS.filter(function(k){return S[k]}).length;document.getElementById('pbar').style.width=(d/KEYS.length*100)+'%';
+document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('done',!!S[KEYS[i]])})}
+document.querySelectorAll('.mark').forEach(function(m){var k=m.dataset.k;if(S[k])m.classList.add('on');m.onclick=function(){S[k]=!S[k];m.classList.toggle('on',!!S[k]);save()}});
+// calc
+function calc(){var a=+document.getElementById('age').value||0,d=+document.getElementById('dpy').value||0,y=Math.max(0,a-17),days=Math.round(y*d*30);
+document.getElementById('cres').textContent=days.toLocaleString('ru-RU')+' дней';document.getElementById('csub').textContent=days?('Это примерно '+(days/365).toFixed(1).replace('.',',')+' года на диетах'):''}
+['age','dpy'].forEach(function(i){document.getElementById(i).oninput=calc});calc();
+// tabs
+var T=['Мясо, птица, рыба, яйца, творог, сыр','Гречка, рис, овсянка, булгур, киноа, макароны, хлеб, картофель','Брокколи, капуста, огурцы, кабачок, листья и зелень, немного масла'];
+function tab(n){document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',+b.dataset.t===n)});document.getElementById('tabp').textContent=T[n]}
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){tab(+b.dataset.t)}});tab(0);
+// check
+var Q=['Одна основа?','Овощей и зелени не меньше половины?','Нет сахара и сладкого соуса?','Наешься до следующего приёма?','Готова есть это снова?'],A={};
+var ch=document.getElementById('chk');Q.forEach(function(q,i){var r=document.createElement('div');r.className='q';r.innerHTML='<span>'+q+'</span><span class="yn"><button class="by">Да</button><button class="bn">Нет</button></span>';
+r.querySelectorAll('button').forEach(function(b){b.onclick=function(){A[i]=b.classList.contains('by');r.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');res()}});ch.appendChild(r)});
+function res(){var n=Object.keys(A).length,y=Object.values(A).filter(Boolean).length,e=document.getElementById('chkres');if(n<5){e.style.display='none';return}e.style.display='block';
+e.textContent=y===5?'5 из 5 - это тарелка YASNE. После неё будет легко 🤍':y>=3?y+' из 5 - почти. Поправь то, где «нет», и сравни самочувствие.':y+' из 5 - начни с первого вопроса: оставь одну основу и добавь овощей.'}
+// game
+var G=[['g1','Куриная грудка, гречка и свежие овощи',0,'Две основы сразу - белок и крахмал. «Правильно», а после - тяжесть и хочется прилечь. Курица - с овощами, гречка - в другой раз, с тушёными овощами и маслом.'],
+['g2','Запечённая рыба, брокколи и лимон',1,'Одна белковая основа и овощи. Лёгкость и силы после еды.'],
+['g3','Овсянка с мёдом',0,'Мёд - сладкое прямо в еде, энергия как качели. Овсянка без сладкого + ложка масла + корица.'],
+['g4','Омлет, тушёный кабачок и укроп',1,'Белковая основа + овощи + зелень. Отличный первый приём.'],
+['g5','Йогурт с бананом и ягодами',0,'Белок, фрукты и сладкое вместе. Фрукты и ягоды - отдельным приёмом.'],
+['g6','Гречка, тушёные овощи и оливковое масло',1,'Крахмалистая основа + овощи + немного жира. Идеальный обед.'],
+['g7','Хлеб, нарезка индейки и сыр',0,'Две основы (хлеб + белок), овощей нет, а нарезка - уже переработанная еда. Индейка - с овощами, хлеб - в другой раз.']];
+var gs=S.g||{},gw=document.getElementById('game');
+G.forEach(function(g,i){var d=document.createElement('div');d.className='pl';d.innerHTML='<img src="img/k1-'+g[0]+'.jpg" alt="" loading="lazy"><div><h4>'+(i+1)+'. '+g[1]+'</h4><button class="sm">✓ Правильная</button><button class="sm">✗ Есть ошибка</button><div class="ans"></div></div>';
+var bs=d.querySelectorAll('.sm'),an=d.querySelector('.ans');function show(c){var right=(c===g[2]);an.style.display='block';an.innerHTML='<span class="'+(right?'ok':'bad')+'" style="font-weight:800">'+(right?'Верно!':'Не совсем.')+'</span> <b class="'+(g[2]?'ok':'bad')+'">'+(g[2]?'Тарелка YASNE ✓':'Есть ошибка ✗')+'</b>'+g[3];bs[0].style.opacity=c===1?1:.45;bs[1].style.opacity=c===0?1:.45}
+bs[0].onclick=function(){gs[i]=1;S.g=gs;show(1);gres();save()};bs[1].onclick=function(){gs[i]=0;S.g=gs;show(0);gres();save()};if(gs[i]!==undefined)show(gs[i]);gw.appendChild(d)});
+function gres(){var n=Object.keys(gs).length,r=G.filter(function(g,i){return gs[i]===g[2]}).length,e=document.getElementById('gres');if(n<7){e.style.display='none';return}e.style.display='block';e.textContent='Твой результат: '+r+' из 7. '+(r>=6?'Ты уже видишь систему 🤍':'Сохрани шпаргалку из шага 2 - и через неделю это станет привычкой.');S.s4=true;}
+gres();
+// participants
+var P=[['u1','Омлет + кабачок + морковь','Почти идеально: одна белковая основа и овощи. Одна деталь - морковь: в системе YASNE корнеплоды к белку не ставим.','Омлет + кабачок + огурец или брокколи и зелень. Морковь - в другой приём, к крупе.','Лёгкость и ровная энергия до обеда.'],
+['u2','Блин + банан + черника + изюм + крем','Всё сразу: крахмал, фрукты, сладкий крем и изюм. Белка почти нет - к обеду энергия падает.','Фрукты и ягоды - отдельным первым приёмом. Блин - с овощами и ложкой масла.','Утро с ровной энергией, без тяги к сладкому.'],
+['u3','Блины + ягоды + банан + крем','Сладкое прямо в основной еде: сахар резко поднимается и так же резко падает.','Ягоды и банан - отдельно. К блину - овощи и зелень. Сладкое - в своё время.','Сытость дольше, без тяги к сладкому днём.'],
+['u4','Курица + яйца + сыр + руккола + помидоры','Почти идеально: белковая основа, много зелени, без крахмала. Одна деталь - свежие овощи рядом с горячим.','Салат из рукколы и помидоров - за 20-30 минут до горячего.','Та же еда - и лёгкость после неё.'],
+['u5','Макароны + сосиски + овощи','Две основы в одной тарелке, а сосиски - уже переработанная еда. О ней - на втором вечере.','Макароны с тушёными овощами и маслом - или курица и яйца с овощами.','Сытость без тяжести и сонливости.'],
+['u6','Обед в кафе: булочка + штрудель + морс + капуста','Почти один крахмал и сладкое. Белковой основы нет.','Салат первым, потом рыба, мясо или яйца с овощами. Десерт и морс - отдельно.','Энергия до вечера, а не провал через час.']];
+var pw=document.getElementById('parts'),po=S.p||{};
+P.forEach(function(p,i){var d=document.createElement('div');d.className='pl';d.style.cursor='pointer';d.innerHTML='<img src="img/k1-'+p[0]+'.jpg" alt="" loading="lazy"><div><h4>'+p[1]+'</h4><span class="muted" style="font-size:13px">Нажми - открыть разбор</span><div class="ans"><b class="bad">Что не так</b>'+p[2]+'<b class="ok">Как пересобрать</b>'+p[3]+'<b>Что это даёт</b>'+p[4]+'</div></div>';
+var an=d.querySelector('.ans');if(po[i])an.style.display='block';d.onclick=function(){var o=an.style.display==='block';an.style.display=o?'none':'block';po[i]=!o;S.p=po;if(Object.keys(po).filter(function(k){return po[k]}).length>=3)S.s5=true;save()};pw.appendChild(d)});
+// system
+var Y=[['Под тебя','Одной тарелки для всех нет','Анкета «Точка А»: цель, возраст, режим и самочувствие. Ассистент подстраивает тарелку и ориентиры именно под тебя.','Оцени от 0 до 10 энергию, сон и кожу. Через неделю по правилу - сравни.'],
+['Сочетания','Одна основа - и энергия остаётся','Авторская система сочетаний YASNE: ассистент разбирает фото твоей тарелки и подсказывает, как её пересобрать.','Белок или крахмал - что-то одно, плюс овощи и зелень.'],
+['Усвоение','Полезное ещё должно дойти','78 правил усвоения, каждое подтверждено исследованиями: что добавить, как приготовить, когда съесть.','Морковь - с ложкой масла: так из неё получается витамин A. Чай - через час после еды.'],
+['Женский цикл','Перед месячными голоднее - и это не слабость','Питание с учётом фазы цикла и самочувствия: в эти дни ты не воюешь с аппетитом.','Перед месячными не урезай еду - проверь, полноценный ли был обед.'],
+['Сон и ритм','Недосып - это лишний ужин','Режим под тебя: когда есть и когда остановиться. После недосыпа люди съедают в среднем на 385 ккал больше (Al Khatib, 2017).','Кофе - до 14:00, ужин - примерно за 3 часа до сна.'],
+['Витамины','Без горсти таблеток','Какие обычные продукты закрывают твою норму витаминов за день.','Добавь в тарелку овощ другого цвета: разные цвета - разные витамины.'],
+['Красота','Тарелка видна на лице','Отдельная тема программы: что на тарелке влияет на кожу и то, как ты выглядишь.','Заправь салат ложкой масла: витамины A, E и K усваиваются с жиром.'],
+['Долголетие','Молодость - это привычки','Привычки голубых зон, где живут дольше всех, - в твоём обычном дне. Гены объясняют примерно четверть того, сколько живёт человек.','Ешь за столом, без экрана, и вставай на 80% сытости.'],
+['Рецепты','Не надо придумывать самой','Рецепты YASNE уже собраны по правилам системы: готовишь и не думаешь, что с чем.','Приготовь основу на 2 дня, например гречку, - и собирай тарелку за 5 минут.'],
+['Ассистент','Всё это - в твоём телефоне','Твой личный ассистент по питанию YASNE держит всю систему за тебя: тарелка, ритм, витамины, цикл.','Сфотографируй свою тарелку сегодня - и пришли в комментарии.']];
+var sw=document.getElementById('sys'),sy=S.y||{};
+Y.forEach(function(y,i){var d=document.createElement('div');d.className='acc';d.innerHTML='<button><em>'+String(i+1).padStart(2,'0')+'</em><span>'+y[1]+'<br><span class="muted" style="font:700 12px Manrope,sans-serif">'+y[0]+'</span></span><i>+</i></button><div class="in"><p><b>Как это в YASNE.</b> '+y[2]+'</p><div class="diy"><b>Сделай сама уже сегодня.</b> '+y[3]+'</div><div class="mark'+(sy[i]?' on':'')+'"><b></b>Сделаю сегодня</div></div>';
+d.querySelector('button').onclick=function(){d.classList.toggle('open')};var mk=d.querySelector('.mark');mk.onclick=function(){sy[i]=!sy[i];mk.classList.toggle('on',sy[i]);S.y=sy;S.s7=Object.keys(sy).some(function(k){return sy[k]});save()};sw.appendChild(d)});
+// rate
+var rt=document.getElementById('rate');if(S.r!==undefined)rt.value=S.r;document.getElementById('rv').textContent=rt.value;rt.oninput=function(){document.getElementById('rv').textContent=rt.value;S.r=+rt.value;save()};
+prog();
+</script></body></html>
