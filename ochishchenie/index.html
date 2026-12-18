@@ -349,7 +349,7 @@ function renderDay(){
 }
 function render(){renderStrip();renderDay()}
 function centerChip(smooth){const st=document.getElementById('strip'),b=st.querySelector('.sel');if(b)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:smooth?'smooth':'auto'})}
-function go(i){if(i<0||i>=DAYS.length)return;sel=i;render();centerChip(true);const m=document.getElementById('main');const y=m.getBoundingClientRect().top+window.scrollY-document.querySelector('header.top').offsetHeight-8;if(window.scrollY>y)window.scrollTo({top:y})}
+function go(i){if(i<0||i>=DAYS.length)return;if(i!==sel)ls.set('ap-intro-seen',true);sel=i;render();centerChip(true);const m=document.getElementById('main');const y=m.getBoundingClientRect().top+window.scrollY-document.querySelector('header.top').offsetHeight-8;if(window.scrollY>y)window.scrollTo({top:y})}
 function setStatus(t){document.getElementById('status').textContent=t}
 function save(){
   ls.set('ap-'+P,done);
