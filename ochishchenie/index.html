@@ -100,6 +100,7 @@ details.ref h4{margin:16px 0 6px;font-size:15px}
 .yas{background:var(--sage);color:#F6F1E7;border-radius:16px;padding:16px;display:grid;gap:8px}
 .yas h3{margin:0;font:800 18px var(--display);color:#F6F1E7}
 .yas p{margin:0;font-size:15px;line-height:1.5}
+.yas .soon{justify-self:start;background:#F6F1E7;color:#1F8F63;font-weight:800;border-radius:99px;padding:8px 14px}
 .yas a{justify-self:start;background:#F6F1E7;color:#1F8F63;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 16px;min-height:44px}
 .home{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
 .home h3{margin:0;font-size:17px}
@@ -214,7 +215,7 @@ details.ref h4{margin:16px 0 6px;font-size:15px}
     <p><b>Главное правило:</b> всё по голоду, не по часам. Плохое самочувствие - сразу пить воду или лимонад маленькими глотками.</p>
   </details>
 
-  <div class="yas" style="margin-top:18px"><h3>После очищения - YASNE</h3><p>Закрепите результат: ваш личный ассистент по питанию YASNE в Telegram подскажет, что с чем сочетается, и даст меню и рецепты на каждый день.</p><a href="https://t.me/yasne_health_bot" target="_blank" rel="noopener">Открыть YASNE в Telegram</a></div>
+  <div class="yas" style="margin-top:18px"><h3>После очищения - YASNE</h3><p>21 декабря выходит приложение YASNE - ваш личный ассистент по питанию. Оно поможет закрепить результат очищения: покажет, что с чем сочетается, и даст меню и рецепты на каждый день.</p><p>Хотите попробовать одним из первых - напишите Анне.</p></div>
 
   <p class="status" id="status">Загружаю отметки…</p>
 </div>
@@ -317,9 +318,9 @@ function renderStrip(){
   document.getElementById('ovBar').style.width=(a/ALL.length*100)+'%';
 }
 function introHTML(){return `<div class="yas" id="intro"><h3>Добро пожаловать в YASNE health</h3>
-<p>YASNE - система осознанного питания Анны Ганжул. Очищение на травах помогает организму освободиться от лишнего, а YASNE помогает закрепить результат каждый день: сфотографируйте тарелку - и ваш личный ассистент по питанию покажет, что в ней, что с чем сочетается и как это работает на вашу энергию, лёгкость и молодость организма. Плюс меню и рецепты на каждый день.</p>
-<p>Начните с этих 13 дней, а дальше продолжайте с YASNE.</p>
-<a href="https://t.me/yasne_health_bot" target="_blank" rel="noopener">Открыть YASNE в Telegram</a></div>
+<p>YASNE - система осознанного питания Анны Ганжул. Очищение на травах помогает организму освободиться от лишнего, а закрепить результат поможет приложение YASNE - ваш личный ассистент по питанию.</p>
+<p>Сфотографировали тарелку - и видите, что в ней, что с чем сочетается и как это работает на вашу энергию, лёгкость и молодость организма. Плюс меню и рецепты на каждый день.</p>
+<span class="soon">Приложение выходит 21 декабря</span></div>
 <div class="home"><h3>Сохраните трекер на экран телефона</h3>
 <p><b>iPhone:</b> откройте эту страницу в Safari → кнопка «Поделиться» (квадрат со стрелкой) → «На экран „Домой“» → «Добавить».</p>
 <p><b>Android:</b> откройте в Chrome → три точки справа вверху → «Добавить на главный экран» → «Добавить».</p>
