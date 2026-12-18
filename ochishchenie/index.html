@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Очищение на травах · YASNE health</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F8F63">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<meta name="apple-mobile-web-app-title" content="Очищение">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap">
+<style>
+:root{
+  --bg:#F6F1E7; --surface:#ffffff; --ink:#0d1f16; --muted:#56695e; --line:#e2dccd;
+  --sage:#1F8F63; --sage-soft:#dcefe3; --clove:#d9654b; --clove-soft:#fbe5de; --warn:#a36a00; --warn-soft:#fbefd2;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613; --surface:#15211c; --ink:#e2ece7; --muted:#93a69e; --line:#26362f;
+  --sage:#34c08f; --sage-soft:#163428; --clove:#ff8b75; --clove-soft:#3d211c; --warn:#f0c060; --warn-soft:#3a3018; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1613; --surface:#15211c; --ink:#e2ece7; --muted:#93a69e; --line:#26362f;
+  --sage:#34c08f; --sage-soft:#163428; --clove:#ff8b75; --clove-soft:#3d211c; --warn:#f0c060; --warn-soft:#3a3018; color-scheme:dark}
+*{box-sizing:border-box;font-style:normal}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-size:20px;font-weight:800;margin:0;letter-spacing:-.01em}
+.day:focus-visible,.step input:focus-visible+span{outline:2px solid var(--clove);outline-offset:2px}
+.overall{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .3s}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:thin}
+.day{flex:0 0 auto;width:60px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 0 7px;text-align:center;cursor:pointer;color:var(--ink);font-family:var(--body);position:relative}
+.day b{display:block;font-size:10px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.day small{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:lowercase}
+.day span{display:block;font-size:18px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.day .pr{display:block;height:3px;margin:5px 9px 0;background:var(--line);border-radius:3px;overflow:hidden}
+.day .pr i{display:block;height:100%;background:var(--sage)}
+.day.sel{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage) inset}
+.day.today::after{content:"сегодня";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;background:var(--clove);color:var(--bg);padding:1px 6px;border-radius:99px;letter-spacing:.03em}
+.day.done span{color:var(--sage)}
+main{display:grid;gap:18px;margin-top:18px}
+.dayhead{display:grid;gap:4px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--clove)}
+h2{font-family:var(--display);font-size:24px;font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.mode{font-size:14px;color:var(--muted)}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px}
+.note b{color:var(--warn)}
+section.block{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 6px 8px}
+section.block h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 12px 6px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+ul.steps{list-style:none;margin:0;padding:0}
+.step label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:48px}
+.step label:hover{background:var(--sage-soft)}
+.step input{position:absolute;opacity:0;width:1px;height:1px}
+.step .box{flex:0 0 24px;height:24px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;margin-top:-1px;transition:background .15s,border-color .15s}
+.step .box svg{width:14px;height:14px;opacity:0}
+.step input:checked~.box{background:var(--sage);border-color:var(--sage)}
+.step input:checked~.box svg{opacity:1}
+.step input:focus-visible~.box{outline:2px solid var(--clove);outline-offset:2px}
+.step .txt{flex:1;min-width:0}
+.step input:checked~.txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.tag.h{background:var(--clove-soft);color:var(--clove)}
+.nav{display:flex;justify-content:space-between;gap:10px;position:sticky;bottom:0;z-index:4;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));margin-inline:-4px;padding-inline:4px}
+.nav button{flex:1;min-height:48px;font:600 15px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+details.ref{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+details.ref summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:inside}
+.tbl{overflow-x:auto;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+td,th{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
+.dose{font:600 13px var(--body);background:var(--clove-soft);color:var(--clove);border:0;border-radius:99px;padding:6px 12px;cursor:pointer}
+.status{font-size:12px;color:var(--muted);text-align:center}
+button,label,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hint{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.step input:checked~.txt .hint{text-decoration:none}
+.why{background:var(--sage-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.why b{color:var(--sage)}
+.hbtns{display:flex;gap:6px}
+.hb{font:600 13px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
+.intro{background:var(--surface);border:2px solid var(--sage);border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.intro h3{margin:0;font-size:17px}
+.intro ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.intro button{justify-self:start;font:700 15px var(--body);background:var(--sage);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;min-height:44px}
+dl.gl{margin:0 0 12px;display:grid;gap:8px}
+dl.gl dt{font-weight:700}
+dl.gl dd{margin:0;color:var(--muted);font-size:14.5px}
+details.ref h4{margin:16px 0 6px;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{height:22px;width:auto;display:block}
+.brand .dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand .light{display:none}:root:not([data-theme="light"]) .brand .dark{display:block}}
+:root[data-theme="dark"] .brand .light{display:none}:root[data-theme="dark"] .brand .dark{display:block}
+.yas{background:var(--sage);color:#F6F1E7;border-radius:16px;padding:16px;display:grid;gap:8px}
+.yas h3{margin:0;font:800 18px var(--display);color:#F6F1E7}
+.yas p{margin:0;font-size:15px;line-height:1.5}
+.yas a{justify-self:start;background:#F6F1E7;color:#1F8F63;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 16px;min-height:44px}
+.home{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.home h3{margin:0;font-size:17px}
+.home p{margin:0}
+@media (max-width:520px){
+  .wrap{padding-block:8px 24px}
+  header.top{gap:8px;padding-block:8px 6px}
+  h1{font-size:16px}
+  h2{font-size:21px}
+  main{gap:12px;margin-top:12px}
+  section.block{border-radius:14px;padding:4px 2px 6px}
+  .step label{padding:11px 10px;gap:12px}
+  .day{width:56px}
+  table,tbody,tr,td{display:block;min-width:0}
+  table{min-width:0}
+  tr:first-child{display:none}
+  tr{border-top:1px solid var(--line);padding:10px 0}
+  td{border:0;padding:1px 0}
+  td:first-child{font-weight:700}
+  td:last-child{color:var(--muted);font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="row">
+      <div class="brand"><img class="light" src="img/logo_forest.png" alt="YASNE health"><img class="dark" src="img/logo_ivory.png" alt="YASNE health"><h1>Очищение · 18.12–31.12</h1></div>
+      <div class="hbtns"><button class="hb" id="helpBtn" aria-label="Как пользоваться">?</button></div>
+    </div>
+    <div class="overall"><span id="ovText">0 из 0</span><div class="bar"><i id="ovBar" style="width:0"></i></div><button class="dose" id="doseBtn">Дозы</button></div>
+    <nav class="strip" id="strip" aria-label="Дни"></nav>
+  </header>
+
+  <main id="main"></main>
+
+  <details class="ref" id="ref">
+    <summary>Дозы, рецепты и словарик</summary>
+
+    <h4>Дозы</h4>
+    <div class="tbl"><table>
+      <tr><th>Что</th><th>Сколько</th><th>Как</th></tr>
+      <tr><td>Травы</td><td>0,5 ч.л. полыни + 0,5 ч.л. пижмы. Каждая из своей баночки, по очереди</td><td>натощак, по голоду. Каждую сразу запить водой, всего около стакана</td></tr>
+      <tr><td>Гвоздика (со 2-го дня)</td><td>1/3 ч.л. порошка</td><td>через минуту после трав, запить полстаканом воды (от неё бывает изжога)</td></tr>
+      <tr><td>МЛ</td><td>1 ст.л. масла холодного отжима + 1 ст.л. свежего лимонного сока</td><td>взбить вилкой до мутности, выпить залпом, ничем не запивать; 30 мин после не пить</td></tr>
+      <tr><td>Чеснок</td><td>по дням: 2–3 → 2–3 → 5 → 5 зубчиков на 10 кг, последний день 1 зубчик на 5 кг</td><td>нарезать ножом «таблеточками», проглотить не жуя, обильно запить; натощак или через час после еды. Воротит - немного мёда или сразу после МЛ</td></tr>
+      <tr><td>Полоскание рта</td><td>1 ст.л. масла</td><td>гонять во рту 10–15 мин, выплюнуть, не глотать</td></tr>
+      <tr><td>Тыквенные семечки</td><td>около 50 г, сырые</td><td>после ужина, по аппетиту</td></tr>
+    </table></div>
+    <p><b>Как не поперхнуться травой:</b> набрать в рот глоток воды, высыпать порошок на воду, выдохнуть, проглотить и сразу запить.</p><p><b>Слово «травы» в трекере</b> всегда значит: полынь, затем пижма, а со 2-го дня через минуту ещё и гвоздика.</p><p><b>Перед началом:</b> если есть хронические болезни (желудок, печень, желчный, почки, сердце) или вы принимаете лекарства - лучше посоветоваться с врачом.</p>
+
+    <h4>Чистка кишечника (пн 21.12) - выбрать один способ</h4>
+    <ul>
+      <li><b>Солевая.</b> 1 ч.л. соли с горкой на 1 л тёплой воды. Выпить 3 л за час, после каждых 1–2 стаканов - упражнения. Около 2 часов.</li>
+      <li><b>Клизма.</b> 3 л тёплой воды, на каждый литр 1 ч.л. соли или соды.</li>
+      <li><b>Магнезия.</b> 0,5–0,7 г на кг веса в стакане воды, затем 1,5 л воды за час. Действует через 6–8 часов.</li>
+      <li><b>Касторка.</b> 1 мл на кг веса + вдвое больше лимонного сока. Действует через 6–8 часов.</li>
+    </ul>
+    <p>При проблемах с желчным или печенью - только солевая или клизма. Не сработала - не страшно, можно повторить завтра.</p>
+    <p><b>После любой чистки</b> полчаса–час отдохнуть, затем поесть разваренного белого риса с маслом. В этот день без сырого, сладкого, мяса и молочного. <b>Не делать чистку</b> при повышенном давлении, болезнях почек и сердца, язве, острых воспалениях ЖКТ, температуре.</p>
+    <h4>Клизма - три рецепта (на 1 л воды 25–30 °C)</h4>
+    <ul>
+      <li>1 ч.л. соли или соды.</li>
+      <li>Отвар чеснока: раздавить головку с шелухой, залить кипятком, настоять 20–30 мин, процедить.</li>
+      <li>5–15 капель эфирного масла эвкалипта, смешанных с 1 ч.л. любого масла.</li>
+    </ul>
+    <p>Лёжа на левом боку, медленно ввести, удерживать 5–10 минут. Если вода не выходит - следующую порцию чуть прохладнее. Клизма помогает при головной боли, тошноте, слабости от токсинов.</p>
+
+    <h4>Что должно быть дома</h4>
+    <ul>
+      <li>Полынь, пижма, гвоздика - по 50 г, каждая смолота отдельно в кофемолке; кофемолка</li>
+      <li>Масло холодного отжима (любое), около 500 мл</li>
+      <li>Лимоны - 1–2 в день</li>
+      <li>Сорбент: уголь, Полисорб или Энтеросгель</li>
+      <li>Средство для чистки: соль, магнезия, касторка или кружка Эсмарха</li>
+      <li>Чеснок - около 1 кг (на мужчину 80 кг уходит примерно 150 зубчиков за 13 дней), сырые тыквенные семечки (200 г)</li>
+      <li>Вода с низким кальцием (меньше 10 мг/л - смотреть на этикетке)</li>
+    </ul>
+
+    <h4>Словарик</h4>
+    <dl class="gl">
+      <dt>Травы</dt><dd>Полынь, затем пижма, каждую запить водой. Со 2-го дня через минуту ещё гвоздика. Дозы - в таблице выше.</dd>
+      <dt>По голоду</dt><dd>Шаг делаем, только когда появился настоящий голод. Нет голода - пропускаем и ставим галочку.</dd>
+      <dt>МЛ</dt><dd>Масло + лимонный сок. Главное средство для желчи и печени.</dd>
+      <dt>МММ</dt><dd>Мясное и рыбное, молочное и яйца, мучное и крупы.</dd>
+      <dt>Сорбент</dt><dd>Средство, которое собирает токсины в кишечнике: уголь, Полисорб, Энтеросгель. Доза - по инструкции на упаковке.</dd>
+      <dt>«Мокрый» день</dt><dd>Пьём часто и чуть больше, чем хочется.</dd>
+      <dt>«Полусухой» день</dt><dd>Пьём мало, только при жажде и чтобы запить травы.</dd>
+      <dt>«Столб»</dt><dd>Стоять неподвижно с ровной спиной и расслабленными мышцами, ни о чём не думать.</dd>
+      <dt>«Лягушка»</dt><dd>На вдохе сильно втянуть живот, задержать дыхание 5–10 секунд, на выдохе выпятить. 10 раз, натощак.</dd>
+      <dt>Провокация</dt><dd>День привычной еды. Это часть программы, а не срыв: еда «будит» паразитов, а на следующий день травы их достают.</dd>
+      <dt>Пищевая пауза</dt><dd>Время без еды. Полная - без еды и почти без воды.</dd>
+    </dl>
+
+    <h4>Полезно знать</h4>
+    <ul>
+      <li>Сухая молотая трава лучше настоек: обволакивает слизистую и действует прямо в кишечнике.</li>
+      <li>Гвоздика работает против яиц паразитов, чеснок и сырые тыквенные семечки - против ленточных.</li>
+      <li>Хлеб убрать минимум на 30–40 дней: во время очищения и после него.</li>
+      <li>Если сильно уходит вес или есть слабость - неделю нормально поесть, потом продолжить.</li>
+      <li>Очищение повторять 2–4 раза в год.</li>
+    </ul>
+    <h4>Питание на строгой неделе</h4>
+    <ul>
+      <li><b>Основа:</b> свежие овощи, зелень, квашеное, овощные соки (морковь, сельдерей, огурец, капуста, свёкла).</li>
+      <li><b>Если не наесться овощами:</b> авокадо, оливки, орехи, семечки (не тыквенные до их дня), немного масла.</li>
+      <li><b>Запасной вариант:</b> рис, картошка, крупы, бобовые - понемногу, если голод не проходит.</li>
+      <li><b>Нельзя:</b> мясо, рыба, яйца, молочное, хлеб и всё мучное, сахар и сладости, алкоголь.</li>
+      <li><b>Фрукты:</b> только в первой половине дня, немного, лучше кислые - помело, грейпфрут, киви, зелёное яблоко, гранат, кислые ягоды. Мандарины - 1–2 шт. Хурма и бананы - нет (можно в день провокации).</li>
+      <li><b>После чистки кишечника</b> в тот же день - только разваренный белый рис с маслом.</li>
+    </ul>
+    <p><b>Главное правило:</b> всё по голоду, не по часам. Плохое самочувствие - сразу пить воду или лимонад маленькими глотками.</p>
+  </details>
+
+  <div class="yas" style="margin-top:18px"><h3>После очищения - YASNE</h3><p>Закрепите результат: ваш личный ассистент по питанию YASNE в Telegram подскажет, что с чем сочетается, и даст меню и рецепты на каждый день.</p><a href="https://t.me/yasne_health_bot" target="_blank" rel="noopener">Открыть YASNE в Telegram</a></div>
+
+  <p class="status" id="status">Загружаю отметки…</p>
+</div>
+
+<script>
+{
+const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+const H='<span class="tag h">по голоду</span>';
+const DAYS=[
+ {k:'prep',dow:'Пт',d:'18',date:'2026-12-18',mon:'декабря',title:'Старт · Подготовка',mode:'Сегодня подготовка, очищение начинается завтра. Еда обычная, можно уже без завтрака',
+  why:'Готовим всё заранее, чтобы завтра спокойно начать. Еда сегодня обычная, но можно уже без завтрака.',blocks:[
+  ['Подготовка',['Купить всё по списку «Что должно быть дома»||Список - в разделе «Дозы» внизу страницы (кнопка «Дозы» вверху)','Смолоть полынь, убрать в закрытую банку||В кофемолке; жёсткие палочки убрать','Смолоть пижму, отдельная банка||Травы между собой не смешивать','Смолоть гвоздику, отдельная банка||Крышка кофемолки может потемнеть - это нормально','Прочитать раздел «Дозы» и словарик||Там всё, что значат «травы», «МЛ», «по голоду» и другие слова из трекера','Выбрать способ чистки на пн 21.12 и подготовить средство||Четыре способа с дозами - в разделе «Дозы»','Договориться о бане на 22, 26 и 27 декабря||Нет бани - подойдут горячая ванна и контрастный душ','Записать свой вес||От него зависит доза чеснока: 2–3 зубчика на каждые 10 кг','Записать свою цель||Например: «больше энергии», «лучше сон», «меньше тяги к сладкому»']]]},
+ {k:'d1',dow:'Сб',d:'19',date:'2026-12-19',mon:'декабря',title:'День 1 · Знакомство с травами',mode:'Без завтрака. Обед - фрукты и овощи, ужин свободный',
+  why:'Проверяем, как организм принимает травы, в маленькой дозе и по одной. Так видно, нет ли аллергии.',blocks:[
+  ['Утро',['Зарядка или прогулка вместо завтрака||Подойдёт 10–15 минут лёгкого движения','Стакан воды с соком половины лимона','До 12:00 ничего не есть, только пить||Вода, лимонад, травяной чай']],
+  ['День',[H+'Понюхать полынь||Если чихаете, слезятся глаза или отекает нос - траву не пить','Через 15 минут - 0,5 ч.л. полыни, запить стаканом воды||Порошок глотать осторожно, не вдыхая, и сразу запивать','Подождать 1–2 часа||Смотрим на самочувствие: нет ли сыпи, зуда, тошноты','Понюхать пижму','Через 15 минут - 0,5 ч.л. пижмы, запить стаканом воды','Обед: сначала фрукты, потом овощи||Гвоздику сегодня не берём']],
+  ['Вечер',['Ужин - что угодно (лучше без мяса, молочного и хлеба)','Медитация 8 минут||Сесть ровно, не двигаться, следить за дыханием, мысли отпускать','Записать, что и во сколько ели||Можно в заметках телефона - так легче заметить ошибки']]]},
+ {k:'d2',dow:'Вс',d:'20',date:'2026-12-20',mon:'декабря',title:'День 2 · Травы дважды',mode:'С сегодняшнего дня без сахара, соль - по минимуму. Пить только по жажде',
+  why:'Травы начинают работать по-настоящему. Гвоздика добавляется против яиц паразитов, а без сахара паразитам нечем питаться.',blocks:[
+  ['Утро',['Зарядка - на 1 подход больше, чем вчера||Первую неделю каждый день чуть больше, вторую - постепенно меньше','Пить только когда хочется пить||Не «по привычке» и не впрок']],
+  ['День',[H+'0,5 ч.л. полыни + 0,5 ч.л. пижмы, запить||Не раньше 10–11 утра','Через минуту - 1/3 ч.л. гвоздики, запить',H+'Через час и больше - обед: фрукты, потом овощи||Не наелись - одно блюдо без хлеба и молочного','Во время и после еды не пить||Пить можно до еды, после - подождать',H+'Травы с гвоздикой ещё раз||Между обедом и ужином, когда снова захочется есть']],
+  ['Вечер',['Ужин на выбор: плотный без хлеба и молочного ИЛИ лёгкий перекус','Если вечером был только лёгкий перекус - перед сном сорбент||Готовит кишечник к завтрашней чистке. Доза - по инструкции на упаковке. После плотного ужина не нужен','Медитация, записать итоги дня']]]},
+ {k:'d3',dow:'Пн',d:'21',date:'2026-12-21',mon:'декабря',title:'День 3 · Чистка кишечника',mode:'«Мокрый» день: пить часто маленькими глотками',
+  why:'Чистый кишечник быстрее выводит то, что выделяют погибающие паразиты. Меньше слабости, головной боли и тяги к еде.',blocks:[
+  ['Утро',['Зарядка','Чистка кишечника натощак||Способ, выбранный в день старта. Магнезия и касторка действуют через 6–8 часов - пить рано утром и в этот день быть дома. Если тошнит или не идёт - не заставлять себя','Весь день пить часто, по 1–2 глотка||Сильный голод - выпить немного подсоленной воды']],
+  ['День',['Когда чистка закончилась - полчаса–час отдохнуть, не пить||Сорбент - только если мутит, тяжело или болит голова','Через 30 минут - травы с гвоздикой','Первая еда - хорошо разваренный белый рис с небольшим количеством масла||Сегодня без сырого, сладкого, мяса и молочного','Через 2 часа и больше - первый МЛ||1 ст.л. масла + 1 ст.л. лимонного сока, взбить до мутности, выпить залпом. Можно начать с половины дозы']],
+  ['Вечер',['Сорбент - только при плохом самочувствии||Он выводит вместе с токсинами и пользу трав','Через 30 минут - травы',H+'Ужин только если хочется: снова рис или варёные овощи с маслом','После ужина больше не пить']]]},
+ {k:'d4',dow:'Вт',d:'22',date:'2026-12-22',mon:'декабря',title:'День 4 · Баня',mode:'До бани - только зелень, овощи, кислые ягоды',
+  why:'Баня выводит через кожу лишнюю воду и токсины. С сегодняшнего дня неделя без МММ - это главное ограничение программы.',
+  note:'С сегодняшнего дня до вт 29.12: без мяса, рыбы, яиц, молочного, хлеба и мучного, без сахара и алкоголя. Основа - овощи и зелень. Рис, картошка, крупы и бобовые - запасной вариант, если не наесться овощами.',blocks:[
+  ['До бани',['Пить только по жажде, не впрок','Взять в баню чеснок или эфирное масло эвкалипта||Для ингаляции в парной']],
+  ['Баня',['Парная до 60 °C (сауна до 80 °C)||Нет бани - горячая ванна 15–20 минут, затем холодный душ, 2–3 раза','Подышать паром с чесноком: 10–30 глубоких вдохов||Если кружится голова - остановиться','Охладиться: купель или холодный душ','Массаж или самомассаж снизу вверх||От стоп и кистей к сердцу','В бане не пить']],
+  ['После бани',[H+'Травы с гвоздикой','Через 5–15 минут - МЛ','Жажда - 1–2 глотка, не больше||Пить понемногу, с перерывами',H+'Ужин только при сильном голоде: овощи, зелень']]]},
+ {k:'d5',dow:'Ср',d:'23',date:'2026-12-23',mon:'декабря',title:'День 5 · Мокрый день',mode:'Пить много, по стакану за раз',
+  why:'После бани промываем организм водой и соками. Травы и МЛ - дважды в день.',blocks:[
+  ['Утро',['Зарядка с хорошей нагрузкой||Можно пробежку','Пить часто: вода, лимонад, свежий сок']],
+  ['День',[H+'Около 12:00 - травы, обильно запить','Через 15 минут и больше - МЛ||Если после трав голод пропал - выпить МЛ, когда голод вернётся',H+'Обед: сначала свежее, потом овощное блюдо||Суп, рагу - можно','После обеда отдохнуть||Посидеть, полежать, можно поспать']],
+  ['Вечер',[H+'Травы',H+'МЛ','Ужин до 20:00, без МММ','Нет голода вечером - пропустить травы, МЛ и ужин']]]},
+ {k:'d6',dow:'Чт',d:'24',date:'2026-12-24',mon:'декабря',title:'День 6 · Полусухой, первый чеснок',mode:'Пить мало. Без кофе, чая, алкоголя, сладкого; по возможности без соцсетей',
+  why:'Меньше воды - паразитам «суше» и неуютнее. Добавляем чеснок - сильное антипаразитарное средство. День без привычных стимуляторов.',blocks:[
+  ['Утро',['Зарядка','«Столб» 8 минут и дольше||Стоять неподвижно, спина ровная, мышцы расслаблены, ни о чём не думать']],
+  ['День',[H+'Травы, запить немного','Через 5–15 минут - МЛ',H+'Чеснок, 1-й день: 2–3 зубчика на 10 кг веса (при весе 80 кг - 16–24 зубчика)||Нарезать ножом мелкими «таблеточками» (не тереть), проглотить не жуя, обильно запить. Натощак или через час после еды. Если воротит - немного мёда',H+'Обед только при сильном голоде: овощи, салат с маслом']],
+  ['Вечер',[H+'МЛ','Через 30 минут - ужин до 20:00||Овощи, бобовые или грибы, много специй. Рис или картошка - только если не наесться овощами','Через час после ужина - травы||Если не переели']]]},
+ {k:'d7',dow:'Пт',d:'25',date:'2026-12-25',mon:'декабря',title:'День 7 · Полуторное питание',mode:'«Мокрый» день, один плотный приём еды - ранний ужин',
+  why:'Учимся есть один раз плотно, а днём обходиться лёгким. Масло и травы заменяют обед.',blocks:[
+  ['Утро',['Полоскать рот 1 ст.л. масла 10–15 минут||До чистки зубов. Выплюнуть, не глотать','Лёгкая зарядка, в удовольствие','Пить часто, чуть больше, чем хочется']],
+  ['День',[H+'Травы, обильно запить',H+'МЛ вместо обеда','30 минут после МЛ не пить',H+'Чеснок, 2-й день: 2–3 зубчика на 10 кг веса, запить||Можно перенести на вечер, перед ужином. Если «таблеточки» выходят целыми - это нормально',H+'Лёгкий перекус: овощи, ягоды, зелень']],
+  ['Вечер',[H+'МЛ','Ранний плотный ужин без МММ||Например, с 16 до 19 часов, не торопясь','После ужина не пить','За час до сна - травы||Можно пропустить, если ужин был тяжёлым','Полоскать рот маслом']]]},
+ {k:'d8',dow:'Сб',d:'26',date:'2026-12-26',mon:'декабря',title:'День 8 · Баня',mode:'Полусухой день: пить мало',
+  why:'Вторая баня - прогреться глубоко и вывести как можно больше лишней жидкости.',blocks:[
+  ['Утро',['Полоскать рот маслом','Активная зарядка||Чем холоднее - тем активнее']],
+  ['День',[H+'Травы, запить чуть-чуть',H+'МЛ','Обед - только напитки, маленькими глотками']],
+  ['Баня',['Долго: прогреться, охладиться, повторить||Важна не жара, а время - не жалеть его','Через 15 минут после бани - МЛ, без воды']],
+  ['Вечер',['За час до ужина - травы','Плотный ужин: овощи, лук, чеснок, специи, масло, авокадо||Наесться как следует','Без сладкого и фруктов','Полоскать рот маслом']]]},
+ {k:'d9',dow:'Вс',d:'27',date:'2026-12-27',mon:'декабря',title:'День 9 · День без еды',mode:'Полная пищевая пауза',
+  why:'Паразиты остаются без еды, а иммунитет без нагрузки от пищеварения работает активнее.',
+  note:'Только при хорошем самочувствии. Плохо - пить и есть, без чувства вины.',blocks:[
+  ['Утро',['Полоскать рот маслом','Много ходить, гулять||Движение заменяет еду']],
+  ['День',['Дыхание: 20 глубоких вдохов, затем задержка на выдохе||Потом дышать легко и спокойно','Пить только при сильной жажде, маленькими глотками','Сильный голод - травы','Не прошёл - МЛ','Всё ещё голодно - сок или немного сырых фруктов и овощей','Баня, долго, до усталости||Если есть возможность']],
+  ['Вечер',['Живот тяжёлый - клизма||По желанию','Голод - ещё МЛ и спать','Не спится и очень голодно - лёгкий сырой ужин||Не мучить себя']]]},
+ {k:'d10',dow:'Пн',d:'28',date:'2026-12-28',mon:'декабря',title:'День 10 · Всё сырое',mode:'Ничего варёного; квашеное можно',
+  why:'Мягко выходим из паузы сырой едой. Соль и «лягушка» помогают желчи и печени.',blocks:[
+  ['Утро',['Первые 1,5–2 часа пить маленькими глотками||При слабости - сначала щепотка соли, потом немного мёда','Полоскать рот маслом','Долгая спокойная зарядка - до первого глотка воды','Дискомфорт в животе - сорбент||Нет дискомфорта - пропустить']],
+  ['День',[H+'Травы, обильно запить',H+'МЛ: сначала 30 секунд пополоскать им рот, потом проглотить','Через 30 минут - крупинки соли под язык + 100 мл воды||Если беспокоят желудок или печень - вместо соли немного магнезии (1 г на 10 кг веса) или касторки (1 мл на 10 кг веса)','Через 15 минут - «лягушка» 10 раз||На вдохе втянуть живот, задержать 5–10 секунд, на выдохе выпятить',H+'Лёгкий сырой обед: фрукты, овощи, зелень']],
+  ['Вечер',['Хорошо попить до еды','Чеснок, 3-й день: 5 зубчиков на 10 кг веса, запить||Нарезать ножом мелкими «таблеточками» (не тереть), проглотить не жуя, обильно запить. Натощак или через час после еды. Если воротит - немного мёда','Сырые овощи','По желанию - 50 г тыквенных семечек||Сырые, лучше в кожуре','Травы, запить чуть-чуть','Клизма (3-й день чеснока)||Выводит то, что чеснок «разбудил». Рецепты - в разделе «Дозы»']]]},
+ {k:'d11',dow:'Вт',d:'29',date:'2026-12-29',mon:'декабря',title:'День 11 · Провокация',mode:'Можно привычную еду. Трав и МЛ сегодня нет',
+  why:'Это часть программы, а не срыв. Привычная еда «будит» паразитов, а завтра травы их достают.',blocks:[
+  ['Весь день',['С утра много пить: вода, лимонад, соки',H+'После 12:00 - привычная еда||Хлеб, сыр, мясо, картошка, сладкое - что ели раньше','Небольшую порцию, не объедаться||Впереди ещё два активных дня','После еды лежать и отдыхать||Никакой активности']]]},
+ {k:'d12',dow:'Ср',d:'30',date:'2026-12-30',mon:'декабря',title:'День 12 · Чеснок и семечки',mode:'Без мяса, молочного и хлеба',
+  why:'Добиваем паразитов после провокации: травы, чеснок и тыквенные семечки.',blocks:[
+  ['Утро',['Зарядка','«Столб» 10 минут и дольше','Много пить: вода или лимонад||Тошнит - рассол или подсоленная вода']],
+  ['День',[H+'После 12:00 - травы, обильно запить',H+'МЛ','Обед: напитки, потом сырые овощи и салат',H+'Чеснок, 4-й день: 5 зубчиков на 10 кг веса, запить']],
+  ['Вечер',[H+'МЛ','Ужин со специями, без МММ','Тыквенные семечки по аппетиту','Клизма (4-й день чеснока)||Через час после ужина. Рецепты - в разделе «Дозы»']]]},
+ {k:'d13',dow:'Чт',d:'31',date:'2026-12-31',mon:'декабря',title:'День 13 · Финиш',mode:'Последний день - и Новый год',
+  why:'Последние приёмы трав и МЛ. Вечером - праздничный ужин, очищение закончено.',blocks:[
+  ['Утро',['Зарядка, «столб» от 5 минут','Чеснок, последний день: 1 зубчик на 5 кг веса, запить||Плохо от чеснока - сорбент. Запор - отвар семян укропа 2 раза в день перед едой, 2–3 дня']],
+  ['День',[H+'Травы',H+'МЛ - последний приём','Пить много до вечера']],
+  ['Вечер',['Ужин - что угодно||Новогодний стол можно, но без переедания: организм после очищения чувствительный','После еды отдохнуть','Записать итоги и самочувствие||Что изменилось: кожа, сон, энергия, тяга к сладкому']]]},
+ {k:'after',dow:'с 1.01',d:'→',date:'2027-01-01',mon:'января',title:'После очищения',mode:'Мягкое закрепление',
+  why:'Закрепляем результат и привычки, чтобы паразитам снова не стало уютно.',blocks:[
+  ['1.01 – 9.01 · перерыв',['Травы и МЛ не пить||Если очень хочется вместо обеда - можно','Питаться как во время очищения: окно 12:00–20:00, без перекусов']],
+  ['10.01 – 23.01 · раз в день',['Каждый день натощак - травы','Затем МЛ','Потом первая еда']],
+  ['Дальше',['Хлеб не есть ещё минимум 30–40 дней от начала очищения','По желанию, 3–5 дней: расторопша для печени||Особенно любителям рыбы и суши','Пить по жажде, не впрок','Пару раз в месяц - день без еды||Если хорошо себя чувствуете','Повторять очищение 2–4 раза в год']]]}
+];
+DAYS.forEach(d=>d.blocks.forEach((b,bi)=>b[1]=b[1].map((t,si)=>{const [a,h]=t.split('||');return {id:`${d.k}-${bi}-${si}`,t:a,h:h||''}})));
+DAYS.forEach(d=>d.lab=d.k==='prep'?'старт':d.k==='after'?'после':'день '+d.k.slice(1));
+const ALL=DAYS.flatMap(d=>d.blocks.flatMap(b=>b[1]));
+const P='valeriy';
+let done={}, sel=null, db=null, busy=false, saving=false, again=false, timer=null;
+const todayISO=new Intl.DateTimeFormat('en-CA').format(new Date());
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function defaultDay(){const i=DAYS.findIndex(d=>d.date===todayISO);if(i>=0)return i;if(todayISO>DAYS[DAYS.length-2].date)return DAYS.length-1;return 0}
+function cnt(d){const s=d.blocks.flatMap(b=>b[1]);return [s.filter(x=>done[x.id]).length,s.length]}
+function renderStrip(){
+  document.getElementById('strip').innerHTML=DAYS.map((d,i)=>{const [a,n]=cnt(d);
+    return `<button class="day${i===sel?' sel':''}${d.date===todayISO?' today':''}${a===n?' done':''}" data-i="${i}" aria-label="${d.title}, ${d.dow} ${d.d}"><b>${d.lab}</b><span>${d.d}</span><small>${d.dow}</small><span class="pr"><i style="width:${n?a/n*100:0}%"></i></span></button>`}).join('');
+  const a=ALL.filter(x=>done[x.id]).length;
+  document.getElementById('ovText').textContent=`${a} из ${ALL.length} шагов`;
+  document.getElementById('ovBar').style.width=(a/ALL.length*100)+'%';
+}
+function introHTML(){return `<div class="yas" id="intro"><h3>Добро пожаловать в YASNE health</h3>
+<p>YASNE - система осознанного питания Анны Ганжул. Очищение на травах помогает организму освободиться от лишнего, а YASNE помогает закрепить результат каждый день: сфотографируйте тарелку - и ваш личный ассистент по питанию покажет, что в ней, что с чем сочетается и как это работает на вашу энергию, лёгкость и молодость организма. Плюс меню и рецепты на каждый день.</p>
+<p>Начните с этих 13 дней, а дальше продолжайте с YASNE.</p>
+<a href="https://t.me/yasne_health_bot" target="_blank" rel="noopener">Открыть YASNE в Telegram</a></div>
+<div class="home"><h3>Сохраните трекер на экран телефона</h3>
+<p><b>iPhone:</b> откройте эту страницу в Safari → кнопка «Поделиться» (квадрат со стрелкой) → «На экран „Домой“» → «Добавить».</p>
+<p><b>Android:</b> откройте в Chrome → три точки справа вверху → «Добавить на главный экран» → «Добавить».</p>
+<p>Если ссылка открылась внутри Telegram, сначала нажмите «⋯» или три точки → «Открыть в браузере».</p>
+<p><b>Важно:</b> отметки хранятся в браузере этого телефона. Открывайте трекер всегда одинаково - лучше с иконки на экране.</p></div>
+<div class="intro"><h3>Как пользоваться трекером</h3><ol>
+<li>Сверху - дни: «старт» - день подготовки, дальше день 1, день 2… Сегодняшний отмечен коралловой меткой и открывается сам.</li>
+<li>Каждый день разбит на утро, день и вечер. Выполняйте шаги по порядку и ставьте галочки - они сохраняются.</li>
+<li>Метка <span class="tag h">по голоду</span>: шаг делаем, только когда правда хочется есть. Нет голода - пропустите и тоже поставьте галочку.</li>
+<li>Серым под шагом - подсказка, как именно сделать. Дозы, список покупок, рецепты и словарик - по кнопке «Дозы».</li>
+<li>Если плохо себя чувствуете - сразу пейте воду или лимонад маленькими глотками. Перерыв можно сделать в любой день.</li>
+<li>Эту подсказку можно снова открыть кнопкой «?» вверху.</li>
+</ol><button id="introOk">Понятно, начать</button></div>`}
+function renderDay(){
+  const d=DAYS[sel];
+  let h='';
+  if(!ls.get('ap-intro-seen',false))h+=introHTML();
+  h+=`<div class="dayhead"><div class="eyebrow">${d.date===todayISO?'Сегодня · ':''}${d.k==='after'?'с 1 января':d.dow+' '+d.d+' '+d.mon}</div><h2>${d.title}</h2><div class="mode">${d.mode}</div></div>`;
+  h+=`<div class="why"><b>Зачем этот день:</b> ${d.why}</div>`;
+  if(d.note)h+=`<div class="note"><b>Важно:</b> ${d.note}</div>`;
+  d.blocks.forEach(([name,steps])=>{const a=steps.filter(s=>done[s.id]).length;
+    h+=`<section class="block"><h3><span>${name}</span><span>${a}/${steps.length}</span></h3><ul class="steps">`+
+    steps.map(s=>`<li class="step"><label><input type="checkbox" id="c-${s.id}" data-id="${s.id}"${done[s.id]?' checked':''}><span class="box">${CHECK}</span><span class="txt">${s.t}${s.h?`<span class="hint">${s.h}</span>`:''}</span></label></li>`).join('')+`</ul></section>`});
+  h+=`<div class="nav"><button id="prev"${sel===0?' disabled':''}>← Назад</button><button id="next"${sel===DAYS.length-1?' disabled':''}>Дальше →</button></div>`;
+  document.getElementById('main').innerHTML=h;
+}
+function render(){renderStrip();renderDay()}
+function centerChip(smooth){const st=document.getElementById('strip'),b=st.querySelector('.sel');if(b)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:smooth?'smooth':'auto'})}
+function go(i){if(i<0||i>=DAYS.length)return;sel=i;render();centerChip(true);const m=document.getElementById('main');const y=m.getBoundingClientRect().top+window.scrollY-document.querySelector('header.top').offsetHeight-8;if(window.scrollY>y)window.scrollTo({top:y})}
+function setStatus(t){document.getElementById('status').textContent=t}
+function save(){
+  ls.set('ap-'+P,done);
+  if(!db)return;
+  clearTimeout(timer);busy=true;
+  timer=setTimeout(async()=>{busy=false;
+    if(saving){again=true;return}
+    saving=true;
+    try{await db.doc('progress/'+P).set({done,updated:Date.now()});setStatus('Отметки сохранены')}
+    catch(e){setStatus('Не удалось сохранить в облако - отметки остались на этом устройстве')}
+    saving=false;if(again){again=false;save()}
+  },500);
+}
+document.addEventListener('click',e=>{
+  const d=e.target.closest('.day');if(d){go(+d.dataset.i);return}
+  if(e.target.id==='doseBtn'){const r=document.getElementById('ref');r.open=true;r.scrollIntoView({behavior:'smooth'});return}
+  if(e.target.id==='helpBtn'){ls.set('ap-intro-seen',false);renderDay();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.id==='introOk'){ls.set('ap-intro-seen',true);renderDay();return}
+  if(e.target.id==='prev')go(sel-1);
+  if(e.target.id==='next')go(sel+1);
+});
+document.addEventListener('change',e=>{
+  const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+  if(e.target.checked)done[id]=true;else delete done[id];
+  renderStrip();
+  const sec=e.target.closest('section.block');if(sec){const boxes=sec.querySelectorAll('input');sec.querySelector('h3 span:last-child').textContent=`${[...boxes].filter(b=>b.checked).length}/${boxes.length}`}
+  save();
+});
+done=ls.get('ap-'+P,{})||{};
+sel=defaultDay();render();centerChip(false);
+let tx=null,ty=null;const mainEl=document.getElementById('main');
+mainEl.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+mainEl.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(sel+(dx<0?1:-1))},{passive:true});
+setStatus('Отметки сохраняются в браузере этого телефона');
+}
+</script>
+</body></html>
