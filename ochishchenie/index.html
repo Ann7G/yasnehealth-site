@@ -304,7 +304,7 @@ DAYS.forEach(d=>d.blocks.forEach((b,bi)=>b[1]=b[1].map((t,si)=>{const [a,h]=t.sp
 DAYS.forEach(d=>d.lab=d.k==='prep'?'старт':d.k==='after'?'после':'день '+d.k.slice(1));
 const ALL=DAYS.flatMap(d=>d.blocks.flatMap(b=>b[1]));
 const P='valeriy';
-let done={}, sel=null, db=null, busy=false, saving=false, again=false, timer=null;
+let helpOpen=false, done={}, sel=null, db=null, busy=false, saving=false, again=false, timer=null;
 const todayISO=new Intl.DateTimeFormat('en-CA').format(new Date());
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
@@ -337,7 +337,7 @@ function introHTML(){return `<div class="yas" id="intro"><h3>Добро пожа
 function renderDay(){
   const d=DAYS[sel];
   let h='';
-  if(!ls.get('ap-intro-seen',false))h+=introHTML();
+  if(helpOpen||(sel===0&&!ls.get('ap-intro-seen',false)))h+=introHTML();
   h+=`<div class="dayhead"><div class="eyebrow">${d.date===todayISO?'Сегодня · ':''}${d.k==='after'?'с 1 января':d.dow+' '+d.d+' '+d.mon}</div><h2>${d.title}</h2><div class="mode">${d.mode}</div></div>`;
   h+=`<div class="why"><b>Зачем этот день:</b> ${d.why}</div>`;
   if(d.note)h+=`<div class="note"><b>Важно:</b> ${d.note}</div>`;
@@ -349,7 +349,7 @@ function renderDay(){
 }
 function render(){renderStrip();renderDay()}
 function centerChip(smooth){const st=document.getElementById('strip'),b=st.querySelector('.sel');if(b)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:smooth?'smooth':'auto'})}
-function go(i){if(i<0||i>=DAYS.length)return;if(i!==sel)ls.set('ap-intro-seen',true);sel=i;render();centerChip(true);const m=document.getElementById('main');const y=m.getBoundingClientRect().top+window.scrollY-document.querySelector('header.top').offsetHeight-8;if(window.scrollY>y)window.scrollTo({top:y})}
+function go(i){if(i<0||i>=DAYS.length)return;if(i!==sel){helpOpen=false;ls.set('ap-intro-seen',true)}sel=i;render();centerChip(true);const m=document.getElementById('main');const y=m.getBoundingClientRect().top+window.scrollY-document.querySelector('header.top').offsetHeight-8;if(window.scrollY>y)window.scrollTo({top:y})}
 function setStatus(t){document.getElementById('status').textContent=t}
 function save(){
   ls.set('ap-'+P,done);
@@ -366,8 +366,8 @@ function save(){
 document.addEventListener('click',e=>{
   const d=e.target.closest('.day');if(d){go(+d.dataset.i);return}
   if(e.target.id==='doseBtn'){const r=document.getElementById('ref');r.open=true;r.scrollIntoView({behavior:'smooth'});return}
-  if(e.target.id==='helpBtn'){ls.set('ap-intro-seen',false);renderDay();window.scrollTo({top:0,behavior:'smooth'});return}
-  if(e.target.id==='introOk'){ls.set('ap-intro-seen',true);renderDay();return}
+  if(e.target.id==='helpBtn'){helpOpen=true;renderDay();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.id==='introOk'){helpOpen=false;ls.set('ap-intro-seen',true);renderDay();return}
   if(e.target.id==='prev')go(sel-1);
   if(e.target.id==='next')go(sel+1);
 });
