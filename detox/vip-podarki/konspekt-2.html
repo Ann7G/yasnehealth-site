@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><title>Конспект · Вечер 2 · YASNE health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Manrope:wght@400;600;700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="style.css"><meta name="theme-color" content="#12301F">
+<style>
+.prog{position:sticky;top:0;z-index:20;background:rgba(10,26,18,.92);backdrop-filter:blur(8px);margin:0 -16px;padding:10px 16px 8px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .4s}
+.nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font:700 12px Manrope,sans-serif;padding:6px 11px;border-radius:99px;border:1.5px solid rgba(160,228,190,.45);color:var(--mint);text-decoration:none}
+.nav a.done{background:var(--mint);color:var(--ink)}
+section{scroll-margin-top:90px;margin-top:34px}
+.sn{font:700 12px Manrope,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.card h3{margin-bottom:6px}.card p{margin:6px 0}
+.mark{display:flex;align-items:center;gap:10px;margin-top:14px;font:700 14px Manrope,sans-serif;color:var(--muted);cursor:pointer;user-select:none}
+.mark b{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.mark.on b{background:var(--mint);border-color:var(--mint)}.mark.on b::after{content:"✓";color:var(--ink);font-size:15px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.calc label{font:600 13px Manrope,sans-serif;color:var(--muted)}
+.calc input{width:100%;margin-top:4px;font:700 20px Montserrat;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.big{font:800 34px/1.1 Montserrat;color:#1d5a3b;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tabs button{font:700 13px Manrope,sans-serif;padding:8px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button.on{background:#1d5a3b;border-color:#1d5a3b;color:#fff}
+.tabp{margin-top:10px;padding:14px;border-radius:16px;background:#fff;font-size:15px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.yn{display:flex;gap:6px;flex:none}.yn button{font:700 13px Manrope,sans-serif;min-width:52px;padding:7px 10px;border-radius:99px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.yn button.on.by{background:#1d5a3b;border-color:#1d5a3b;color:#fff}.yn button.on.bn{background:#c9664a;border-color:#c9664a;color:#fff}
+.res{margin-top:12px;padding:12px 14px;border-radius:14px;background:#e8f6ee;font-weight:700;font-size:15px;display:none}
+.pl{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl:last-child{border-bottom:0}
+.pl img{width:110px;height:110px;object-fit:cover;border-radius:16px}
+.pl h4{margin:0;font:800 15px/1.25 Montserrat}
+.ans{display:none;margin-top:8px;font-size:14px;line-height:1.5}.ans b{display:block;margin-top:6px;font-family:Montserrat}
+.ok{color:#1d5a3b}.bad{color:#b0523a}
+.sm{font:700 13px Manrope,sans-serif;padding:7px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);margin:8px 6px 0 0}
+.acc{border-bottom:1px solid var(--line)}.acc:last-child{border-bottom:0}
+.acc>button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:13px 0;cursor:pointer;color:var(--ink);font:800 15px/1.3 Montserrat}
+.acc>button em{font:700 12px Manrope,sans-serif;color:var(--muted);font-style:normal;flex:none;width:34px}
+.acc>button i{margin-left:auto;font-style:normal;color:var(--muted);transition:transform .2s}.acc.open>button i{transform:rotate(45deg)}
+.acc .in{display:none;padding:0 0 14px 44px;font-size:14.5px}.acc.open .in{display:block}
+.diy{margin-top:8px;padding:10px 12px;border-radius:12px;background:#e8f6ee}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}.tbl td:first-child{font-weight:700;width:30%}
+input[type=range]{width:100%;accent-color:#1d5a3b;margin-top:10px}
+.quote{font:italic 600 21px/1.35 Manrope,sans-serif;color:#fff;border-left:0;margin:0;padding:18px;border-radius:22px;background:rgba(160,228,190,.1)}
+#chk .q{padding:10px 12px;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;font:600 15px Manrope,sans-serif;padding:12px 14px;margin-top:8px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.on{border-color:#1d5a3b;background:#e8f6ee}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.trio div{background:#fff;border-radius:14px;padding:12px 8px;text-align:center}.trio b{display:block;font:800 24px Montserrat;color:#1d5a3b}.trio span{font-size:12.5px;color:var(--muted)}
+.snk{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.snk button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:6px;cursor:pointer;text-align:left;color:var(--ink);font:700 13px/1.3 Manrope,sans-serif}.snk button.on{border-color:#1d5a3b}.snk img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+.wide-img{width:100%;border-radius:18px;display:block;margin:4px 0 10px;max-height:260px;object-fit:cover}
+</style></head><body><div class="wrap">
+<div class="top"><a class="back" href="./">← Все подарки</a><span class="chip o">VIP</span></div>
+<img class="logo" src="img/logo.png" alt="YASNE health" style="height:26px;width:auto;display:block;margin-bottom:14px">
+<span class="chip">Конспект · Вечер 2 · 17 декабря</span>
+<h1 style="margin-top:12px">Порядок еды и привычки долгожителей</h1>
+<span class="hand">всё главное - в одном месте</span>
+<p class="lead">Проходи по шагам и отмечай «Готово» - прогресс сохранится на этом телефоне. Здесь тест, загадка с перекусами, разборы тарелок и твоё задание.</p>
+
+<div class="prog"><div class="bar"><i id="pbar"></i></div><div class="nav" id="nav">
+<a href="#s1">Тест</a><a href="#s2">Порядок</a><a href="#s3">Сколько</a><a href="#s4">Нарезка</a><a href="#s5">Перекусы</a><a href="#s6">Сладкое</a><a href="#s7">Долгожители</a><a href="#s8">Задание</a></div></div>
+
+<section id="s1"><div class="sn">Шаг 1</div><h2>Твоя еда даёт силы - или забирает?</h2>
+<div class="card"><p class="muted">Ответь честно - про обычный день:</p><div id="tst"></div><div class="res" id="tres"></div>
+<p style="font-size:14px;margin-top:12px">Ресурс у тела один. Если он уходит на тяжесть после еды, его не хватает на энергию, кожу и настроение. Дело в еде, а не в возрасте.</p>
+<div class="mark" data-k="s1"><b></b>Готово, посчитала свои «да»</div></div></section>
+
+<section id="s2"><div class="sn">Шаг 2</div><h2>Сначала овощи и зелень - потом основное</h2>
+<div class="card"><img class="wide-img" src="img/k2-salad.jpg" alt="" loading="lazy">
+<p>Та же тарелка, только в другом порядке - и сахар в крови после еды поднимается меньше.</p>
+<p class="muted" style="font-size:14px">Исследования японских учёных показывают: когда обед начинается с овощей, сахар после него поднимается заметно меньше.</p>
+<p style="font-size:14.5px"><b>Ровный сахар</b> - это сытость, меньше тяги к сладкому и энергия без провалов.</p>
+<div class="diy"><b>Как сделать.</b> Свежий салат - за 20-30 минут до горячего. Листья и зелень можно к любой еде.</div>
+<div class="mark" data-k="s2"><b></b>Готово, попробую сегодня</div></div></section>
+
+<section id="s3"><div class="sn">Шаг 3</div><h2>Сколько: до сытости, а не до тяжести</h2>
+<div class="card"><div class="trio"><div><b>80%</b><span>встать из-за стола сытой, а не «не могу дышать»</span></div><div><b>ладонь</b><span>белок - кусок рыбы или мяса с твою ладонь</span></div><div><b>½</b><span>половина тарелки - овощи и зелень</span></div></div></div>
+<div class="card"><h3>Разбор: «ужин» - тазик салата с тунцом</h3><img class="wide-img" src="img/k2-tazik.jpg" alt="" loading="lazy">
+<p><b class="bad">Что не так.</b> Собрано правильно! Проблема одна - тазик. Даже полезной еды можно съесть слишком много.</p>
+<p><b class="ok">Как пересобрать.</b> Та же еда, только обычная порция. Сначала листья и овощи, потом тунец.</p>
+<p><b>Что это даёт.</b> Встаёшь из-за стола сытой - и лёгкой.</p>
+<div class="mark" data-k="s3"><b></b>Готово</div></div></section>
+
+<section id="s4"><div class="sn">Шаг 4</div><h2>Нарезка - это не «правильное» питание</h2>
+<div class="card"><h3>Разбор: «завтрак» - хлеб, нарезка индейки, сыр и черри</h3><img class="wide-img" src="img/k2-cut.jpg" alt="" loading="lazy">
+<p><b class="bad">Что не так.</b> Нарезка только звучит полезно - это та же колбаса: соль, копчение, добавки. И снова две основы: хлеб и белок.</p>
+<p><b class="ok">Как пересобрать.</b> Кусок запечённой индейки + тушёные овощи или свежие огурцы и листья.</p>
+<p class="muted" style="font-size:14px">ВОЗ, 2015: каждые 50 г переработанного мяса в день повышают риск рака кишечника примерно на 18%. Бутерброд в гостях не страшен - важно, что ты ешь каждый день.</p>
+<div class="mark" data-k="s4"><b></b>Готово</div></div></section>
+
+<section id="s5"><div class="sn">Шаг 5</div><h2>Загадка: 4 «полезных» перекуса</h2>
+<p class="lead" style="font-size:15px">Какой из них правильный? Выбери - и откроется ответ.</p>
+<div class="card"><div class="snk" id="snk"></div><div class="ans" id="sans" style="margin-top:12px;font-size:14.5px">
+<p><b class="bad" style="display:inline">Ошибка - во всех четырёх.</b> Везде фрукт «в компании»: с творогом, кефиром, йогуртом или молоком. По сути, это сладкий перекус, а не полезный.</p>
+<p>А в первом ещё и две основы: хлебец (крахмал) и творог (белок).</p>
+<div class="diy"><b>Проверь на себе.</b> Сегодня яблоко отдельно, первым приёмом. Завтра - с йогуртом. Сравни, как тебе через час.</div></div>
+<div class="mark" data-k="s5"><b></b>Готово</div></div></section>
+
+<section id="s6"><div class="sn">Шаг 6</div><h2>Вечером тянет на сладкое</h2>
+<div class="card"><h3>Тяга - это сигнал, а не слабость</h3><p class="muted" style="font-size:14px">Что из этого про тебя? Отметь:</p><div id="why"></div></div>
+<div class="card"><h3>Сладкое - в своё время</h3>
+<table class="tbl"><tr><td>Сначала</td><td>Стакан воды и 15 минут - часто это была жажда</td></tr><tr><td>Утром</td><td>Фрукты или ягоды - первым приёмом, до основной еды</td></tr><tr><td>13:00-15:00</td><td>Десерт - вместо обеда, а не после него</td></tr><tr><td>Вечером</td><td>Без фруктов, мёда и сахара: творожный крем на стевии, пара долек авокадо или горсть семечек</td></tr></table>
+<div class="mark" data-k="s6"><b></b>Готово, сделала скриншот</div></div></section>
+
+<section id="s7"><div class="sn">Шаг 7</div><h2>Как едят долгожители</h2>
+<div class="card"><p><b>Гены объясняют примерно четверть</b> того, сколько живёт человек. Всё остальное - привычки. И почти все они про тарелку.</p>
+<p class="muted" style="font-size:14px">5 привычек голубых зон - отметь, что у тебя уже есть:</p><div id="bz"></div><div class="res" id="bzres" style="display:block"></div></div>
+<p class="quote" style="margin-top:16px">«Это не диета, а способ есть каждый день. Вот настоящий anti-age - без БАДов и мифов»</p>
+<div class="card" style="margin-top:16px"><h3>Держать всё в голове невозможно</h3><p style="font-size:14.5px">Фрукты, сладкое, бобовые, соусы, порядок, порции - таких мелочей в системе много. Поэтому есть YASNE: твой личный ассистент по питанию подсказывает на каждой тарелке, а в программе «Подари себе новую жизнь» мы проходим всё это по шагам 48 дней.</p>
+<a class="btn wide" style="margin-top:10px" href="https://yasnehealth.com/program/?from=konspekt2">Программа «Подари себе новую жизнь» →</a>
+<div class="mark" data-k="s7"><b></b>Готово</div></div></section>
+
+<section id="s8"><div class="sn">Шаг 8</div><h2>Твоё задание до конца недели</h2>
+<div class="card"><p><b>Собери тарелку: правило + порядок.</b></p>
+<div id="tk"></div>
+<label class="muted" style="font-size:14px;display:block;margin-top:12px">Лёгкость через 2 часа: <b id="rv" style="color:var(--ink)">5</b> из 10</label>
+<input type="range" id="rate" min="1" max="10" value="5">
+<p style="font-size:14px" id="cmp"></p>
+<div class="mark" data-k="s8"><b></b>Готово, собрала тарелку</div></div>
+<p style="text-align:center;margin-top:28px"><img src="img/anna.jpg" alt="Анна Ганжул" style="width:64px;height:64px;border-radius:50%;border:3px solid var(--mint);object-fit:cover"><br><span class="hand" style="font-size:32px">Анна</span><span style="font-size:13px;color:#a9cdb8">Ясность начинается с заботы о себе 🤍</span></p></section>
+</div>
+<script>
+var S={};try{S=JSON.parse(localStorage.getItem('yk2')||'{}')}catch(e){}
+var R1=null;try{R1=JSON.parse(localStorage.getItem('yk1')||'{}').r}catch(e){}
+function save(){try{localStorage.setItem('yk2',JSON.stringify(S))}catch(e){}prog()}
+var KEYS=['s1','s2','s3','s4','s5','s6','s7','s8'];
+function prog(){var d=KEYS.filter(function(k){return S[k]}).length;document.getElementById('pbar').style.width=(d/KEYS.length*100)+'%';
+document.querySelectorAll('#nav a').forEach(function(a,i){a.classList.toggle('done',!!S[KEYS[i]])})}
+document.querySelectorAll('.mark').forEach(function(m){var k=m.dataset.k;if(S[k])m.classList.add('on');m.onclick=function(){S[k]=!S[k];m.classList.toggle('on',!!S[k]);save()}});
+// test
+var TQ=['Через час после обеда хочется прилечь','Около 16:00 тянет на сладкое или кофе','Вечером ешь больше, чем за весь день','После еды тяжесть или вздутие','Утром просыпаешься уже уставшей','После диет волосы, ногти или кожа стали хуже','Думаешь о еде много раз за день'],TA=S.t||{};
+var tw=document.getElementById('tst');TQ.forEach(function(q,i){var r=document.createElement('div');r.className='q';r.innerHTML='<span>'+q+'</span><span class="yn"><button class="by">Да</button><button class="bn">Нет</button></span>';
+var bs=r.querySelectorAll('button');function mark(v){bs[0].classList.toggle('on',v===true);bs[1].classList.toggle('on',v===false)}if(TA[i]!==undefined)mark(TA[i]);
+bs[0].onclick=function(){TA[i]=true;mark(true);tres()};bs[1].onclick=function(){TA[i]=false;mark(false);tres()};tw.appendChild(r)});
+function tres(){S.t=TA;var n=Object.keys(TA).length,y=Object.values(TA).filter(Boolean).length,e=document.getElementById('tres');if(n<7){e.style.display='none';save();return}e.style.display='block';
+e.textContent=y>=3?y+' «да» из 7 - сейчас твоя тарелка забирает ресурс. Хорошая новость: это меняется едой, шаги ниже.':y+' «да» из 7 - твоя еда в целом даёт силы. Шаги ниже помогут закрепить.';save()}
+tres();
+// snacks
+var SN=[['s1','1. Хлебец + творог + грейпфрут'],['s2','2. Кефир + бананы'],['s3','3. Йогурт + яблоко'],['s4','4. Банан с молоком']];
+var sw=document.getElementById('snk');SN.forEach(function(x,i){var b=document.createElement('button');b.innerHTML='<img src="img/k2-'+x[0]+'.jpg" alt="" loading="lazy">'+x[1];if(S.sn===i)b.classList.add('on');
+b.onclick=function(){S.sn=i;sw.querySelectorAll('button').forEach(function(z){z.classList.remove('on')});b.classList.add('on');document.getElementById('sans').style.display='block';save()};sw.appendChild(b)});
+if(S.sn!==undefined)document.getElementById('sans').style.display='block';
+// sweet reasons
+var WY=[['Пропустила еду','Кто днём почти не ел, вечером организм наверстывает. Проверь: был ли полноценный обед?'],['Не выспалась','Недосып усиливает тягу к сладкому на следующий день. Сегодня - лечь на 30 минут раньше.'],['Стресс','Сладкое - самый быстрый способ «успокоиться». Попробуй сначала 5 минут прогулки или дыхания.'],['Привычный ритуал','Чай с конфетой после ужина - просто привычка. Замени конфету на горсть семечек.']],WS=S.w||{};
+var ww=document.getElementById('why');WY.forEach(function(x,i){var b=document.createElement('button');b.className='opt'+(WS[i]?' on':'');b.innerHTML='<b>'+x[0]+'</b><span style="display:'+(WS[i]?'block':'none')+';font-weight:500;margin-top:4px;font-size:14px">'+x[1]+'</span>';
+b.onclick=function(){WS[i]=!WS[i];b.classList.toggle('on',WS[i]);b.querySelector('span').style.display=WS[i]?'block':'none';S.w=WS;save()};ww.appendChild(b)});
+// blue zones
+var BZ=[['Почти нет переработанной еды','меньше колбасы, сосисок, нарезки, готовых соусов'],['Растения - основа тарелки','половина тарелки - овощи и зелень'],['Бобовые почти каждый день','фасоль, нут, чечевица - подробно в программе'],['Едят до сытости, а не до тяжести','встать из-за стола на 80% сытости'],['Едят спокойно и вместе','сидя, за столом, не на бегу']],BS=S.b||{};
+var bw=document.getElementById('bz');BZ.forEach(function(x,i){var b=document.createElement('button');b.className='opt'+(BS[i]?' on':'');b.innerHTML='<b>'+(BS[i]?'✓ ':'')+x[0]+'</b><br><span class="muted" style="font-size:13.5px">У нас: '+x[1]+'</span>';
+b.onclick=function(){BS[i]=!BS[i];S.b=BS;b.classList.toggle('on',BS[i]);b.querySelector('b').textContent=(BS[i]?'✓ ':'')+x[0];bzr();save()};bw.appendChild(b)});
+function bzr(){var n=Object.values(BS).filter(Boolean).length;document.getElementById('bzres').textContent=n+' из 5 у тебя уже есть'+(n>=4?' - ты почти живёшь как долгожительница 🤍':'. Выбери одну привычку на эту неделю.')}bzr();
+// task
+var TK=['Одна основа + овощи и зелень','Сначала овощи и зелень, потом основное','Встань из-за стола на 80% сытости'],KS=S.k||{};
+var kw=document.getElementById('tk');TK.forEach(function(x,i){var m=document.createElement('div');m.className='mark'+(KS[i]?' on':'');m.style.color='var(--ink)';m.innerHTML='<b></b>'+x;m.onclick=function(){KS[i]=!KS[i];m.classList.toggle('on',KS[i]);S.k=KS;save()};kw.appendChild(m)});
+// rate
+var rt=document.getElementById('rate');if(S.r!==undefined)rt.value=S.r;
+function rr(){document.getElementById('rv').textContent=rt.value;var c=document.getElementById('cmp');if(R1!==undefined&&R1!==null){var d=rt.value-R1;c.textContent='После первого вечера ты поставила '+R1+'. '+(d>0?'Сейчас на '+d+' больше 🤍':d<0?'Сейчас ниже - посмотри, что было в тарелке и в каком порядке.':'Столько же - добавь порядок еды и 80%.')}else c.textContent='Сравни со своей цифрой после первого вечера.'}
+rt.oninput=function(){S.r=+rt.value;rr();save()};rr();
+prog();
+</script></body></html>
